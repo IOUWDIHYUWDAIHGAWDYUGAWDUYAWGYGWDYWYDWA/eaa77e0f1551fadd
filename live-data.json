@@ -1,25 +1,27 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-08T18:34:59.504Z",
+  "updatedAt": "2026-12-08T18:36:50.179Z",
   "bot": {
     "username": "Vybot#0084",
     "avatar": "https://cdn.discordapp.com/avatars/1545157265831759903/6fa69786a7cefc30c52d87682e182a11.webp?size=128",
     "online": true,
-    "uptimeSeconds": 301,
+    "uptimeSeconds": 15,
     "guildCount": 1,
-    "ping": 77,
-    "memoryMb": 125,
+    "ping": 20,
+    "memoryMb": 117,
     "node": "v22.23.5",
     "telemetry": {
-      "startedAt": "2026-12-08T18:29:58.801Z",
-      "uptimeSeconds": 300,
+      "startedAt": "2026-12-08T18:36:34.650Z",
+      "uptimeSeconds": 15,
       "messages": 0,
       "commands": 0,
       "aiRequests": 0,
       "aiErrors": 0,
       "aiSuccessRate": null,
       "toolCalls": 0,
-      "topTools": []
+      "topTools": [],
+      "boots": 1,
+      "lastBootAt": "2026-12-08T18:36:34.651Z"
     }
   },
   "history": [
