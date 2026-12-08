@@ -1,18 +1,18 @@
 {
-  "version": 4,
-  "updatedAt": "2026-12-08T18:22:31.865Z",
+  "version": 5,
+  "updatedAt": "2026-12-08T18:24:07.711Z",
   "bot": {
     "username": "Vybot#0084",
     "avatar": "https://cdn.discordapp.com/avatars/1545157265831759903/6fa69786a7cefc30c52d87682e182a11.webp?size=128",
     "online": true,
-    "uptimeSeconds": 301,
+    "uptimeSeconds": 16,
     "guildCount": 1,
-    "ping": 83,
-    "memoryMb": 126,
+    "ping": 69,
+    "memoryMb": 114,
     "node": "v22.23.5",
     "telemetry": {
-      "startedAt": "2026-12-08T18:17:31.118Z",
-      "uptimeSeconds": 300,
+      "startedAt": "2026-12-08T18:23:51.690Z",
+      "uptimeSeconds": 16,
       "messages": 0,
       "commands": 0,
       "aiRequests": 0,
@@ -21,6 +21,255 @@
       "toolCalls": 0,
       "topTools": []
     }
+  },
+  "history": [
+    {
+      "day": "2026-12-08",
+      "messages": 0,
+      "commands": 0,
+      "aiRequests": 0,
+      "guilds": 1,
+      "members": 3,
+      "dailyMessages": 0,
+      "dailyCommands": 0,
+      "dailyAiRequests": 0
+    }
+  ],
+  "catalog": {
+    "commandCount": 36,
+    "toolCount": 21,
+    "commands": [
+      {
+        "name": "bakiye",
+        "description": "Mevcut cüzdan ve banka bakiyenizi görüntüler."
+      },
+      {
+        "name": "ban",
+        "description": "Bir üyeyi sunucudan yasaklar."
+      },
+      {
+        "name": "botbilgi",
+        "description": "vybot'un canlı istatistiklerini, sunucu sayısını ve sistem durumunu görüntüler."
+      },
+      {
+        "name": "cal",
+        "description": "YouTube, Spotify veya SoundCloud üzerinden şarkı çalar."
+      },
+      {
+        "name": "calis",
+        "description": "Bir işte çalışarak para kazanırsınız (1 saat bekleme süresi)."
+      },
+      {
+        "name": "cekilis",
+        "description": "Sunucuda butonlu ve fotoğraflı yeni bir çekiliş başlatır."
+      },
+      {
+        "name": "davet",
+        "description": "vybot'u kendi sunucunuza eklemek için davet bağlantısını verir."
+      },
+      {
+        "name": "dogrulama-kur",
+        "description": "Sunucuya butonlu ve fotoğraflı üye doğrulama (Kayıt) paneli gönderir."
+      },
+      {
+        "name": "durdur",
+        "description": "Müziği durdurur, kuyruğu temizler ve sesli odadan ayrılır."
+      },
+      {
+        "name": "gec",
+        "description": "Çalan şarkıyı geçer ve sıradakine atlar."
+      },
+      {
+        "name": "gunluk",
+        "description": "24 saatlik günlük coin ödülünüzü alırsınız."
+      },
+      {
+        "name": "guvenlik",
+        "description": "Sunucu güvenlik ve koruma sistemlerini yönetin."
+      },
+      {
+        "name": "kick",
+        "description": "Bir üyeyi sunucudan atar."
+      },
+      {
+        "name": "kumar",
+        "description": "Cüzdanındaki coinlerle şansını dene."
+      },
+      {
+        "name": "kuyruk",
+        "description": "Müzik sırasındaki şarkıları listeler."
+      },
+      {
+        "name": "liderlik",
+        "description": "Sunucunun en yüksek seviyeli üyelerini gösterir."
+      },
+      {
+        "name": "menu",
+        "description": "Fotoğraflı ve butonlu vybot ana kontrol panelini açar."
+      },
+      {
+        "name": "modlog",
+        "description": "Denetim kayıtlarının (mod-log) gönderileceği kanalı ayarlar."
+      },
+      {
+        "name": "otorol",
+        "description": "Sunucuya yeni katılanlara otomatik verilecek rolü ayarlar."
+      },
+      {
+        "name": "ping",
+        "description": "Botun ve Discord API gecikmesini görüntüler."
+      },
+      {
+        "name": "profil",
+        "description": "Kullanıcının seviye, bakiye, sicil ve sunucu verilerini gösteren özel kartı oluşturur."
+      },
+      {
+        "name": "rank",
+        "description": "Kullanıcının seviye kartını ve XP ilerlemesini görüntüler."
+      },
+      {
+        "name": "rol-panel",
+        "description": "Kullanıcıların tıklayarak rol alabileceği butonlu ve fotoğraflı bir panel oluşturur."
+      },
+      {
+        "name": "seviye-odul",
+        "description": "Seviye ödül rollerini yönetin."
+      },
+      {
+        "name": "sicil",
+        "description": "Bir kullanıcının ceza ve uyarı geçmişini görüntüler."
+      },
+      {
+        "name": "sistem",
+        "description": "Botun canlı bellek kullanımı, gecikme ve sistem kaynaklarını gösterir."
+      },
+      {
+        "name": "sunucu",
+        "description": "Sunucu hakkında genel bilgileri ve istatistikleri gösterir."
+      },
+      {
+        "name": "temizle",
+        "description": "Belirtilen sayıda mesajı kanaldan topluca siler."
+      },
+      {
+        "name": "ticket-kur",
+        "description": "Kanalda fotoğraflı ve butonlu destek bileti paneli oluşturur."
+      },
+      {
+        "name": "timeout",
+        "description": "Bir üyeyi belirli bir süre susturur (zamanaşımı uygular)."
+      },
+      {
+        "name": "untimeout",
+        "description": "Bir üyenin susturmasını (zamanaşımını) kaldırır."
+      },
+      {
+        "name": "uyar",
+        "description": "Bir üyeyi resmi olarak uyarır ve siciline kaydeder."
+      },
+      {
+        "name": "yardim",
+        "description": "vybot fotoğraflı ve butonlu interaktif yardım menüsünü açar."
+      },
+      {
+        "name": "yazi-tura",
+        "description": "Yazı-tura atarak şansınızı deneyin ve coin kazanın."
+      },
+      {
+        "name": "yonetim",
+        "description": "Sunucu genel bakışı ve GitHub Actions kontrol panelini açar."
+      },
+      {
+        "name": "zenginler",
+        "description": "Sunucunun en zengin 10 kullanıcısını listeler."
+      }
+    ],
+    "aiTools": [
+      {
+        "name": "lookup_member",
+        "description": "Sunucudaki herhangi bir üyeyi kullanıcı adı, görünen ad, etiket veya ID ile araştırır; rollerini, yetkilerini, seviyesini, bakiyesini ve sicil kayıtlarını döner"
+      },
+      {
+        "name": "server_overview",
+        "description": "Sunucunun genel yapısını, üye sayısını, kanalları, rolleri, güvenlik kalkanı durumunu ve liderlik tablosunu getirir."
+      },
+      {
+        "name": "mod_action",
+        "description": "Sunucuda moderasyon işlemi yapar (timeout, untimeout, warn, kick, ban, purge). YALNIZCA komutu isteyen kullanıcının Discord yetkisi varsa çalışır."
+      },
+      {
+        "name": "manage_role",
+        "description": "Bir üyeye rol verir veya alır. YALNIZCA isteyen kullanıcıda Rolleri Yönet (ManageRoles) yetkisi varsa çalışır."
+      },
+      {
+        "name": "send_channel_message",
+        "description": "Belirtilen metin kanalına mesaj veya duyuru gönderir. content alanına kullanıcının ham cümlesini değil, gönderilecek düzgün metni yaz. İsteyen kullanıcıda Mesaj"
+      },
+      {
+        "name": "create_role",
+        "description": "Yeni rol oluşturur (renk, ayrı gösterme/hoist, yönetici yetkisi, en üste taşıma ve atama)."
+      },
+      {
+        "name": "edit_role",
+        "description": "Mevcut bir rolü düzenler (ad, renk, hoist/ayrı gösterme, yönetici, sıra)."
+      },
+      {
+        "name": "delete_role",
+        "description": "Mevcut bir rolü siler (ManageRoles gerekir)."
+      },
+      {
+        "name": "create_channel",
+        "description": "Yeni metin veya ses kanalı oluşturur (ManageChannels gerekir)."
+      },
+      {
+        "name": "create_category",
+        "description": "Yeni bir kanal kategorisi oluşturur (kanalları gruplamak için). ManageChannels gerekir."
+      },
+      {
+        "name": "move_channel",
+        "description": "Bir kanalı kategoriye taşır. channel_name \"*\" verilirse kategorisiz tüm metin/ses kanalları taşınır."
+      },
+      {
+        "name": "build_server",
+        "description": "Sunucuya hazır bir düzen kurar: kategoriler + içindeki kanallar + roller. Var olanları atlar, hiçbir şeyi silmez."
+      },
+      {
+        "name": "edit_channel",
+        "description": "Mevcut bir kanalı/kategoriyi düzenler: yeni ad (emoji dahil), konu, yavaş mod. ManageChannels gerekir."
+      },
+      {
+        "name": "bulk_decorate_channels",
+        "description": "Tüm metin/ses kanallarının adına içeriğe uygun emoji ekler (kanal silmez, yeniden adlandırır). Emoji ekleme isteklerinde bunu kullan."
+      },
+      {
+        "name": "delete_channels",
+        "description": "Birden fazla kanalı veya kategoriyi tek seferde siler. channel_name=\"*\" tüm metin/ses kanallarını siler (komutun verildiği kanal korunur); kategoriler için incl"
+      },
+      {
+        "name": "delete_channel",
+        "description": "Bir metin kanalını, ses kanalını veya kategoriyi siler (ManageChannels gerekir)."
+      },
+      {
+        "name": "set_channel_permissions",
+        "description": "Bir kanalda rol veya üye için izin açar/kapatır/sıfırlar (örn. @everyone yazamasın, Destek rolü görebilsin). Rolleri Yönet + Kanalları Yönet yetkisi gerekir."
+      },
+      {
+        "name": "create_emoji",
+        "description": "Sunucuya yeni bir özel emoji ekler. Görsel URL'si (png/jpg/gif/webp, <256KB) gerekir. Emoji Yönet yetkisi ister."
+      },
+      {
+        "name": "set_nickname",
+        "description": "Kullanıcının sunucu takma adını (nickname) değiştirir."
+      },
+      {
+        "name": "create_invite",
+        "description": "Bulunulan kanal için sunucu davet linki oluşturur."
+      },
+      {
+        "name": "music_control",
+        "description": "Müzik çalar, geçer, durdurur veya kuyruğu listeler."
+      }
+    ]
   },
   "guilds": {
     "1536835757132751048": {
