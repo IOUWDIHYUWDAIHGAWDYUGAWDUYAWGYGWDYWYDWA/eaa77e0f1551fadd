@@ -1,37 +1,46 @@
 /**
- * VYBot — Yeniden Kullanılabilir 3D Sistem (21. madde)
+ * VYBot — Yeniden Kullanılabilir 3D Sistem
  * ---------------------------------------------------------------------------
- * Tek görsel dil: koyu yüzeyler, safir mavisi + cyan aydınlatma, ince halkalar,
- * kısıtlı partiküller. Hazır 3D model YOK — her şey prosedürel geometri.
- *
  * Preset'ler:
- *   'core'    — Hero: VYBot çekirdeği (iç ikosahedron + tel kafes kabuk + halkalar)
+ *   'core'    — Hero: VYBot çekirdeği (scroll ile dönen 8-gen kristal)
+ *   'hexcore' — Mindustry Tarzı 8-Gen 3D Sektör Gezegeni:
+ *               Gezegenin kendi yüzeyindeki 8-gen/trapez sektör plakaları doğrudan
+ *               tıklanabilir ve üzerine gelince parlar (dışarı taşan disk YOK).
  *   'shield'  — Güvenlik: korumalı çekirdek + 3 savunma halkası
  *   'ambient' — CTA arka planı: partiküller + tek halka, loş
- *
- * Performans (22. madde):
- *   - three.module.js YALNIZCA scene mount edilince dinamik import edilir
- *   - DPR 1.75 ile sınırlı, ekran dışındayken duraklar (IntersectionObserver)
- *   - Sekme gizliyken durur, resize gözlemlenir, dispose ile temizlenir
- *   - prefers-reduced-motion: tek kare render, döngü yok
- *   - WebGL yoksa: canvas kaldırılır, .scene-fallback CSS amblemi gösterilir
  */
 
 const REDUCED = typeof window !== 'undefined'
   && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const PRESETS = {
-  core:    { rings: 2, particles: 220, wire: true, opacity: 1.0, ringOpacity: 0.4 },
-  shield:  { rings: 3, particles: 160, wire: true, opacity: 0.9, ringOpacity: 0.5 },
-  ambient: { rings: 1, particles: 140, wire: false, opacity: 0.45, ringOpacity: 0.22 },
+  core:    { rings: 0, particles: 140, wire: true, opacity: 1.0, ringOpacity: 0 },
+  hexcore: { rings: 0, particles: 110, wire: false, opacity: 1.0, ringOpacity: 0 },
+  shield:  { rings: 0, particles: 120, wire: true, opacity: 0.9, ringOpacity: 0 },
+  ambient: { rings: 0, particles: 100, wire: false, opacity: 0.45, ringOpacity: 0 },
 };
 
-export async function mountScene(container, preset = 'core') {
+// 8 evenly distributed 3D Region Seeds on the sphere (Voronoi continents)
+const REGION_SEEDS = [
+  { idx: 0, dir: [0, 0.25, 1],       color: 0x5865f2, rotY: 0,                  rotX: 0.2 },   // 0: Moderasyon
+  { idx: 1, dir: [0.85, 0.35, 0.55], color: 0x10b981, rotY: -Math.PI / 4,       rotX: 0.28 },  // 1: Güvenlik
+  { idx: 2, dir: [1, -0.2, 0],       color: 0x06b6d4, rotY: -Math.PI / 2,       rotX: -0.15 }, // 2: Müzik
+  { idx: 3, dir: [0.7, -0.35, -0.7], color: 0xa855f7, rotY: -(3 * Math.PI) / 4, rotX: -0.25 }, // 3: Seviye & XP
+  { idx: 4, dir: [0, 0.25, -1],      color: 0xf59e0b, rotY: -Math.PI,           rotX: 0.2 },   // 4: Ekonomi
+  { idx: 5, dir: [-0.85, 0.3, -0.5], color: 0xec4899, rotY: -(5 * Math.PI) / 4, rotX: 0.22 },  // 5: Ticket & Rol
+  { idx: 6, dir: [-1, -0.25, 0],     color: 0x3b82f6, rotY: -(3 * Math.PI) / 2, rotX: -0.18 }, // 6: Çekiliş
+  { idx: 7, dir: [-0.7, -0.3, 0.7],  color: 0x22d3ee, rotY: -(7 * Math.PI) / 4, rotX: -0.22 }, // 7: Araçlar & Panel
+].map((s) => {
+  const len = Math.hypot(...s.dir);
+  return { ...s, norm: s.dir.map((v) => v / len) };
+});
+
+export async function mountScene(container, preset = 'core', options = {}) {
   if (!container) return () => {};
 
   const conf = PRESETS[preset] || PRESETS.core;
+  const isSectorPlanet = preset === 'hexcore';
 
-  /* WebGL desteği kontrolü */
   let webglOK = false;
   try {
     const test = document.createElement('canvas');
@@ -44,7 +53,6 @@ export async function mountScene(container, preset = 'core') {
     return () => {};
   }
 
-  /* Ağır bağımlılığı tembel yükle (22. madde) */
   let THREE;
   try {
     THREE = await import('../vendor/three.module.js');
@@ -60,60 +68,328 @@ export async function mountScene(container, preset = 'core') {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setSize(width(), height());
   renderer.domElement.setAttribute('aria-hidden', 'true');
+  if (isSectorPlanet) {
+    renderer.domElement.style.cursor = 'grab';
+    renderer.domElement.style.touchAction = 'pan-y';
+  }
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, width() / height(), 0.1, 100);
-  camera.position.set(0, 0, 8.2);
+  camera.position.set(0, 0, isSectorPlanet ? 8.4 : 8.2);
 
-  const BLUE = 0x2b7fff;
-  const CYAN = 0x00d4ff;
+  const BLUE = 0x5865f2;
+  const CYAN = 0x22d3ee;
 
-  /* ---------- Işıklar: derinlik yoluyla aydınlatma ---------- */
-  scene.add(new THREE.AmbientLight(0x223455, 0.9));
-  const keyLight = new THREE.PointLight(BLUE, 42, 40);
+  scene.add(new THREE.AmbientLight(0x304878, 1.25));
+  const keyLight = new THREE.PointLight(BLUE, 50, 40);
   keyLight.position.set(5, 4, 7);
   scene.add(keyLight);
-  const rimLight = new THREE.PointLight(CYAN, 26, 40);
+  const rimLight = new THREE.PointLight(CYAN, 36, 40);
   rimLight.position.set(-6, -3, 5);
   scene.add(rimLight);
 
   const group = new THREE.Group();
   scene.add(group);
 
-  /* Çekirdek — düz gölgeli ikosahedron */
-  const coreGeo = new THREE.IcosahedronGeometry(1.55, 1);
-  const coreMat = new THREE.MeshStandardMaterial({
-    color: 0x0d1d3d,
-    metalness: 0.55,
-    roughness: 0.32,
-    flatShading: true,
-    emissive: 0x0a2a66,
-    emissiveIntensity: 0.35,
-    transparent: true,
-    opacity: conf.opacity,
-  });
-  const core = new THREE.Mesh(coreGeo, coreMat);
-  group.add(core);
+  /* ---------- Mindustry Tarzı 8-Gen Sektör Gezegeni (Flush Yüzey Plakaları) ---------- */
+  const sectorTiles = [];
+  const disposableGeos = [];
+  const disposableMats = [];
+  const tileWorldPos = new THREE.Vector3();
 
-  /* Tel kafes kabuk */
+  let selectedTileIdx = 0;
+  let selectedRegionIdx = 0;
+  let hoveredTileIdx = -1;
+
+  let core = null;
   let wire = null;
-  if (conf.wire) {
-    const wireGeo = new THREE.IcosahedronGeometry(2.15, 1);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: BLUE, wireframe: true, transparent: true, opacity: 0.14,
+  let edgeLines = null;
+
+  if (isSectorPlanet) {
+    // Inner dark obsidian core visible through the hexagonal sector seams
+    const innerGeo = new THREE.IcosahedronGeometry(1.91, 2);
+    const innerMat = new THREE.MeshStandardMaterial({
+      color: 0x04070f,
+      roughness: 0.9,
+      metalness: 0.2,
+      flatShading: true,
     });
-    wire = new THREE.Mesh(wireGeo, wireMat);
-    group.add(wire);
+    core = new THREE.Mesh(innerGeo, innerMat);
+    group.add(core);
+    disposableGeos.push(innerGeo);
+    disposableMats.push(innerMat);
+
+    // Goldberg Polyhedron Dual of Icosahedron(1, 2):
+    // Produces 92 true hexagonal/pentagonal 3D sector tiles (80 hexagons + 12 pentagons) — zero rectangles!
+    const baseIco = new THREE.IcosahedronGeometry(1, 2);
+    const posAttr = baseIco.getAttribute('position');
+    const vertMap = new Map();
+    const uniqueVerts = [];
+    const faceTris = [];
+
+    const keyOf = (x, y, z) =>
+      `${Math.round(x * 1e4)},${Math.round(y * 1e4)},${Math.round(z * 1e4)}`;
+
+    const getVertIdx = (x, y, z) => {
+      const k = keyOf(x, y, z);
+      if (vertMap.has(k)) return vertMap.get(k);
+      const idx = uniqueVerts.length;
+      uniqueVerts.push(new THREE.Vector3(x, y, z).normalize());
+      vertMap.set(k, idx);
+      return idx;
+    };
+
+    for (let i = 0; i < posAttr.count; i += 3) {
+      const a = getVertIdx(posAttr.getX(i), posAttr.getY(i), posAttr.getZ(i));
+      const b = getVertIdx(posAttr.getX(i + 1), posAttr.getY(i + 1), posAttr.getZ(i + 1));
+      const c = getVertIdx(posAttr.getX(i + 2), posAttr.getY(i + 2), posAttr.getZ(i + 2));
+      const centroid = new THREE.Vector3()
+        .add(uniqueVerts[a])
+        .add(uniqueVerts[b])
+        .add(uniqueVerts[c])
+        .divideScalar(3)
+        .normalize();
+      const triIdx = faceTris.length;
+      faceTris.push({ verts: [a, b, c], centroid });
+    }
+    baseIco.dispose();
+
+    // Map each unique vertex to its adjacent triangles
+    const vertToTris = Array.from({ length: uniqueVerts.length }, () => []);
+    faceTris.forEach((tri, tIdx) => {
+      tri.verts.forEach((vIdx) => vertToTris[vIdx].push(tIdx));
+    });
+
+    const rOuter = 2.03;
+    const rInner = 1.92;
+
+    uniqueVerts.forEach((centerNormal, tileIdx) => {
+      const adj = vertToTris[tileIdx];
+      if (adj.length < 5) return;
+
+      // Tangent basis around centerNormal to sort hexagon corners cyclically
+      const ref = Math.abs(centerNormal.y) < 0.9
+        ? new THREE.Vector3(0, 1, 0)
+        : new THREE.Vector3(1, 0, 0);
+      const tangentU = new THREE.Vector3().crossVectors(ref, centerNormal).normalize();
+      const tangentV = new THREE.Vector3().crossVectors(centerNormal, tangentU).normalize();
+
+      const corners = adj.map((tIdx) => {
+        const c = faceTris[tIdx].centroid;
+        const rel = c.clone().sub(centerNormal);
+        const angle = Math.atan2(rel.dot(tangentV), rel.dot(tangentU));
+        // Inset slightly toward centerNormal so dark seams appear between hexagons
+        const dir = centerNormal.clone().lerp(c, 0.89).normalize();
+        return { angle, dir };
+      }).sort((a, b) => a.angle - b.angle);
+
+      const n = corners.length;
+      const positions = [];
+      const outerPts = corners.map((c) => c.dir.clone().multiplyScalar(rOuter));
+      const innerPts = corners.map((c) => c.dir.clone().multiplyScalar(rInner));
+      const topCenter = centerNormal.clone().multiplyScalar(rOuter + 0.012);
+
+      for (let i = 0; i < n; i++) {
+        const next = (i + 1) % n;
+        const o1 = outerPts[i];
+        const o2 = outerPts[next];
+        const i1 = innerPts[i];
+        const i2 = innerPts[next];
+
+        // Top fan triangle
+        positions.push(
+          topCenter.x, topCenter.y, topCenter.z,
+          o1.x, o1.y, o1.z,
+          o2.x, o2.y, o2.z
+        );
+        // Side bevel quad (2 tris)
+        positions.push(
+          i1.x, i1.y, i1.z,  o1.x, o1.y, o1.z,  o2.x, o2.y, o2.z,
+          i1.x, i1.y, i1.z,  o2.x, o2.y, o2.z,  i2.x, i2.y, i2.z
+        );
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.computeVertexNormals();
+
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x0d1c3d,
+        emissive: BLUE,
+        emissiveIntensity: 0.14,
+        metalness: 0.55,
+        roughness: 0.3,
+        flatShading: true,
+      });
+
+      const mesh = new THREE.Mesh(geo, mat);
+      // Assign to nearest 3D Region Seed (Voronoi continent on the planet)
+      let regionIdx = 0;
+      let bestDot = -Infinity;
+      for (const seed of REGION_SEEDS) {
+        const d =
+          centerNormal.x * seed.norm[0] +
+          centerNormal.y * seed.norm[1] +
+          centerNormal.z * seed.norm[2];
+        if (d > bestDot) {
+          bestDot = d;
+          regionIdx = seed.idx;
+        }
+      }
+      mesh.userData.tileIdx = tileIdx;
+      mesh.userData.featureIdx = regionIdx;
+
+      const edgeGeo = new THREE.EdgesGeometry(geo, 24);
+      const edgeMat = new THREE.LineBasicMaterial({
+        color: REGION_SEEDS[regionIdx].color,
+        transparent: true,
+        opacity: 0.45,
+      });
+      mesh.add(new THREE.LineSegments(edgeGeo, edgeMat));
+
+      group.add(mesh);
+      disposableGeos.push(geo, edgeGeo);
+      disposableMats.push(mat, edgeMat);
+
+      sectorTiles.push({
+        mesh,
+        mat,
+        edgeMat,
+        normalDir: centerNormal.clone(),
+        tileIdx,
+        featureIdx: regionIdx,
+        regionColor: REGION_SEEDS[regionIdx].color,
+        isPending: false,
+        localIdx: 0,
+        isCap: false,
+      });
+    });
+  } else {
+    /* Hero / Shield / Ambient 8-gen kristal çekirdek */
+    const coreGeo = new THREE.SphereGeometry(1.55, 8, 4);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x0d1d3d,
+      metalness: 0.62,
+      roughness: 0.3,
+      flatShading: true,
+      emissive: 0x0a2a66,
+      emissiveIntensity: 0.38,
+      transparent: true,
+      opacity: conf.opacity,
+    });
+    core = new THREE.Mesh(coreGeo, coreMat);
+    group.add(core);
+    disposableGeos.push(coreGeo);
+    disposableMats.push(coreMat);
+
+    if (preset === 'core') {
+      const eGeo = new THREE.EdgesGeometry(coreGeo, 1);
+      const eMat = new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.35 });
+      edgeLines = new THREE.LineSegments(eGeo, eMat);
+      group.add(edgeLines);
+      disposableGeos.push(eGeo);
+      disposableMats.push(eMat);
+    }
+
+    if (conf.wire) {
+      const wireGeo = new THREE.SphereGeometry(2.08, 8, 3);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: BLUE, wireframe: true, transparent: true, opacity: 0.14,
+      });
+      wire = new THREE.Mesh(wireGeo, wireMat);
+      group.add(wire);
+      disposableGeos.push(wireGeo);
+      disposableMats.push(wireMat);
+    }
   }
 
-  /* Yörünge halkaları */
+  if (isSectorPlanet && sectorTiles.length) {
+    // Assign local index per region; outer/extra tiles beyond implemented count become "pending/upcoming" (gray & blinking)
+    const implementedCounts = options.implementedCounts || [7, 7, 4, 3, 5, 3, 2, 5];
+    const regionCounters = new Array(8).fill(0);
+    sectorTiles.forEach((t) => {
+      const idxInRegion = regionCounters[t.featureIdx]++;
+      t.localIdx = idxInRegion;
+      const liveLimit = implementedCounts[t.featureIdx] ?? 4;
+      t.isPending = idxInRegion >= liveLimit;
+      t.mesh.userData.isPending = t.isPending;
+    });
+
+    const front = sectorTiles.find((t) => t.featureIdx === 0 && !t.isPending) || sectorTiles[0];
+    selectedTileIdx = front.tileIdx;
+    selectedRegionIdx = front.featureIdx;
+  }
+
+  function refreshTileVisuals(blinkPulse = 0.5) {
+    if (!isSectorPlanet) return;
+    sectorTiles.forEach((t) => {
+      const isSelTile = t.tileIdx === selectedTileIdx;
+      const isSelRegion = t.featureIdx === selectedRegionIdx;
+      const isHovTile = t.tileIdx === hoveredTileIdx;
+
+      const lift = isSelTile ? 0.085 : isSelRegion ? 0.035 : isHovTile ? 0.03 : 0;
+      t.mesh.position.copy(t.normalDir).multiplyScalar(lift);
+
+      if (t.isPending) {
+        // Upcoming/pending features: gray and blinking/pulsing
+        const phase = 0.5 + 0.5 * Math.sin(blinkPulse + t.tileIdx * 0.7);
+        if (isSelTile) {
+          t.mat.color.setHex(0x475569);
+          t.mat.emissive.setHex(0x94a3b8);
+          t.mat.emissiveIntensity = 0.45 + phase * 0.35;
+          t.edgeMat.color.setHex(0xf1f5f9);
+          t.edgeMat.opacity = 0.95;
+        } else if (isHovTile) {
+          t.mat.color.setHex(0x3f4c5e);
+          t.mat.emissive.setHex(0x94a3b8);
+          t.mat.emissiveIntensity = 0.4;
+          t.edgeMat.color.setHex(0xe2e8f0);
+          t.edgeMat.opacity = 0.85;
+        } else {
+          t.mat.color.setHex(0x283244);
+          t.mat.emissive.setHex(0x64748b);
+          t.mat.emissiveIntensity = 0.12 + phase * 0.14;
+          t.edgeMat.color.setHex(0x94a3b8);
+          t.edgeMat.opacity = 0.34 + phase * 0.24;
+        }
+        return;
+      }
+
+      if (isSelTile) {
+        t.mat.color.setHex(0x1e3a8a);
+        t.mat.emissive.setHex(t.regionColor);
+        t.mat.emissiveIntensity = 0.9;
+        t.edgeMat.color.setHex(0xffffff);
+        t.edgeMat.opacity = 1.0;
+      } else if (isSelRegion) {
+        t.mat.color.setHex(0x132859);
+        t.mat.emissive.setHex(t.regionColor);
+        t.mat.emissiveIntensity = 0.45;
+        t.edgeMat.color.setHex(t.regionColor);
+        t.edgeMat.opacity = 0.92;
+      } else if (isHovTile) {
+        t.mat.color.setHex(0x162b5c);
+        t.mat.emissive.setHex(CYAN);
+        t.mat.emissiveIntensity = 0.4;
+        t.edgeMat.color.setHex(CYAN);
+        t.edgeMat.opacity = 0.85;
+      } else {
+        t.mat.color.setHex(0x091229);
+        t.mat.emissive.setHex(t.regionColor);
+        t.mat.emissiveIntensity = 0.08;
+        t.edgeMat.color.setHex(t.regionColor);
+        t.edgeMat.opacity = 0.24;
+      }
+    });
+  }
+  refreshTileVisuals();
+
+  /* Yörünge halkaları (8-gen ince yörünge) */
   const rings = [];
-  const ringGeos = [];
   for (let i = 0; i < conf.rings; i++) {
-    const r = 2.6 + i * 0.55;
-    const geo = new THREE.TorusGeometry(r, 0.012, 8, 128);
-    ringGeos.push(geo);
+    const r = (isSectorPlanet ? 2.55 : 2.6) + i * 0.48;
+    const geo = new THREE.TorusGeometry(r, 0.01, 6, 8);
     const mat = new THREE.MeshBasicMaterial({
       color: i % 2 === 0 ? BLUE : CYAN,
       transparent: true,
@@ -124,9 +400,11 @@ export async function mountScene(container, preset = 'core') {
     ring.rotation.y = i * 0.7;
     rings.push(ring);
     group.add(ring);
+    disposableGeos.push(geo);
+    disposableMats.push(mat);
   }
 
-  /* Kısıtlı partikül alanı — yumuşak küresel kabuk */
+  /* Partikül alanı */
   const N = conf.particles;
   const pos = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) {
@@ -149,10 +427,15 @@ export async function mountScene(container, preset = 'core') {
   });
   const points = new THREE.Points(pGeo, pMat);
   group.add(points);
+  disposableGeos.push(pGeo);
+  disposableMats.push(pMat);
 
-  /* ---------- Etkileşim: yumuşak fare tepkisi + scroll etkisi ---------- */
+  /* ---------- Etkileşim: Raycasting, Sürükle-Döndür & Scroll ---------- */
+  const raycaster = isSectorPlanet ? new THREE.Raycaster() : null;
+  const rayNdc = new THREE.Vector2();
   const pointer = { x: 0, y: 0 };
   const target = { x: 0, y: 0 };
+
   const onPointerMove = (e) => {
     target.x = (e.clientX / window.innerWidth - 0.5) * 2;
     target.y = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -161,11 +444,118 @@ export async function mountScene(container, preset = 'core') {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
   }
 
-  let scrollShift = 0;
+  let isDragging = false;
+  let dragPrevX = 0;
+  let dragPrevY = 0;
+  let dragMoved = 0;
+  let dragRotY = 0;
+  let dragRotX = 0;
+  let targetDragRotY = 0;
+  let targetDragRotX = 0.14;
+  let manualMode = false;
+  let idleYaw = 0;
+
+  let scrollProgress = 0;
   const onScroll = () => {
-    scrollShift = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    scrollProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
   };
+  onScroll();
   if (!REDUCED) window.addEventListener('scroll', onScroll, { passive: true });
+
+  const pickSectorAt = (clientX, clientY) => {
+    if (!raycaster) return null;
+    const rect = renderer.domElement.getBoundingClientRect();
+    rayNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    rayNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(rayNdc, camera);
+    const hits = raycaster.intersectObjects(sectorTiles.map((t) => t.mesh), false);
+    if (hits.length > 0 && typeof hits[0].object.userData.tileIdx === 'number') {
+      return {
+        tileIdx: hits[0].object.userData.tileIdx,
+        featureIdx: hits[0].object.userData.featureIdx,
+      };
+    }
+    return null;
+  };
+
+  const selectFeatureOrTile = (featureIdx, tileIdx = -1, rotateToFront = false) => {
+    const fIdx = Math.max(0, Math.min(7, featureIdx));
+    selectedRegionIdx = fIdx;
+    if (tileIdx >= 0) {
+      selectedTileIdx = tileIdx;
+    } else {
+      const match = sectorTiles.find((t) => t.featureIdx === fIdx);
+      if (match) selectedTileIdx = match.tileIdx;
+    }
+    refreshTileVisuals();
+    if (rotateToFront) {
+      manualMode = true;
+      const s = REGION_SEEDS[fIdx];
+      const scrollYaw = scrollProgress * Math.PI * 3.0;
+      targetDragRotY = s.rotY - scrollYaw;
+      targetDragRotX = s.rotX;
+    }
+    if (typeof options.onActiveChange === 'function') {
+      const regionTiles = sectorTiles.filter((t) => t.featureIdx === fIdx);
+      const localIdx = Math.max(0, regionTiles.findIndex((t) => t.tileIdx === selectedTileIdx));
+      options.onActiveChange(fIdx, selectedTileIdx, localIdx, regionTiles.length);
+    }
+  };
+
+  const onCanvasDown = (e) => {
+    if (!isSectorPlanet) return;
+    isDragging = true;
+    dragPrevX = e.clientX;
+    dragPrevY = e.clientY;
+    dragMoved = 0;
+    renderer.domElement.style.cursor = 'grabbing';
+    renderer.domElement.setPointerCapture?.(e.pointerId);
+  };
+
+  const onCanvasMove = (e) => {
+    if (!isSectorPlanet) return;
+    if (isDragging) {
+      manualMode = true;
+      const dx = e.clientX - dragPrevX;
+      const dy = e.clientY - dragPrevY;
+      dragMoved += Math.abs(dx) + Math.abs(dy);
+      dragPrevX = e.clientX;
+      dragPrevY = e.clientY;
+      targetDragRotY += dx * 0.011;
+      targetDragRotX = Math.max(-1.05, Math.min(1.05, targetDragRotX + dy * 0.009));
+    } else if (e.target === renderer.domElement) {
+      const hit = pickSectorAt(e.clientX, e.clientY);
+      const hitTile = hit ? hit.tileIdx : -1;
+      if (hitTile !== hoveredTileIdx) {
+        hoveredTileIdx = hitTile;
+        renderer.domElement.style.cursor = hitTile >= 0 ? 'pointer' : 'grab';
+        refreshTileVisuals();
+      }
+    }
+  };
+
+  const onCanvasUp = (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    renderer.domElement.releasePointerCapture?.(e.pointerId);
+    if (dragMoved < 8) {
+      const hit = pickSectorAt(e.clientX, e.clientY);
+      if (hit) {
+        selectFeatureOrTile(hit.featureIdx, hit.tileIdx, false);
+      }
+    }
+    renderer.domElement.style.cursor = hoveredTileIdx >= 0 ? 'pointer' : 'grab';
+  };
+
+  const onContextMenu = (e) => e.preventDefault();
+
+  if (isSectorPlanet) {
+    renderer.domElement.addEventListener('pointerdown', onCanvasDown);
+    renderer.domElement.addEventListener('contextmenu', onContextMenu);
+    window.addEventListener('pointermove', onCanvasMove, { passive: true });
+    window.addEventListener('pointerup', onCanvasUp);
+  }
 
   const onResize = () => {
     camera.aspect = width() / height();
@@ -174,11 +564,54 @@ export async function mountScene(container, preset = 'core') {
   };
   window.addEventListener('resize', onResize);
 
-  /* ---------- Döngü: ekran dışındayken durur ---------- */
   let running = false;
   let visible = true;
   let rafId = 0;
   let last = 0;
+  let lastScrollCheck = scrollProgress;
+
+  function updateFrontSectorOnMotion() {
+    if (!isSectorPlanet || !sectorTiles.length) return;
+    let bestTile = sectorTiles[0];
+    let bestZ = -Infinity;
+    for (const t of sectorTiles) {
+      if (t.isCap) continue;
+      tileWorldPos.copy(t.normalDir).multiplyScalar(2.0).applyMatrix4(group.matrixWorld);
+      if (tileWorldPos.z > bestZ) {
+        bestZ = tileWorldPos.z;
+        bestTile = t;
+      }
+    }
+    if (bestTile.tileIdx !== selectedTileIdx) {
+      selectedTileIdx = bestTile.tileIdx;
+      selectedRegionIdx = bestTile.featureIdx;
+      refreshTileVisuals();
+      if (typeof options.onActiveChange === 'function') {
+        const regionTiles = sectorTiles.filter((t) => t.featureIdx === bestTile.featureIdx);
+        const localIdx = Math.max(0, regionTiles.findIndex((t) => t.tileIdx === bestTile.tileIdx));
+        options.onActiveChange(bestTile.featureIdx, bestTile.tileIdx, localIdx, regionTiles.length);
+      }
+    }
+  }
+
+  const projVec = new THREE.Vector3();
+
+  function emitActiveSectorProjection() {
+    if (!isSectorPlanet || typeof options.onProject !== 'function') return;
+    const activeTile = sectorTiles.find((t) => t.tileIdx === selectedTileIdx) || sectorTiles[0];
+    if (!activeTile) return;
+    projVec.copy(activeTile.normalDir).multiplyScalar(2.06).applyMatrix4(group.matrixWorld);
+    projVec.project(camera);
+    const w = width();
+    const h = height();
+    options.onProject({
+      x: (projVec.x * 0.5 + 0.5) * w,
+      y: (-projVec.y * 0.5 + 0.5) * h,
+      z: projVec.z,
+      w,
+      h,
+    });
+  }
 
   function frame(now) {
     rafId = 0;
@@ -189,22 +622,43 @@ export async function mountScene(container, preset = 'core') {
     pointer.x += (target.x - pointer.x) * 0.04;
     pointer.y += (target.y - pointer.y) * 0.04;
 
-    group.rotation.y += dt * 0.00011;
-    group.rotation.x = pointer.y * 0.16 + scrollShift * 0.18;
-    group.position.y = -scrollShift * 0.9;
-    group.rotation.z = pointer.x * 0.05;
+    if (isSectorPlanet) {
+      // No idle auto-rotation: only rotate when the user scrolls or drags
+      const prevDragY = dragRotY;
+      dragRotY += (targetDragRotY - dragRotY) * 0.09;
+      dragRotX += (targetDragRotX - dragRotX) * 0.09;
 
-    if (wire) wire.rotation.y -= dt * 0.00006;
-    rings.forEach((r, i) => {
-      r.rotation.z += dt * (0.00012 + i * 0.00005) * (i % 2 ? -1 : 1);
-    });
-    points.rotation.y -= dt * 0.00002;
+      const scrollYaw = scrollProgress * Math.PI * 3.0;
+      group.rotation.y = dragRotY + scrollYaw;
+      group.rotation.x = dragRotX + Math.sin(scrollProgress * Math.PI * 2) * 0.16;
+      group.rotation.z = 0;
+      group.updateMatrixWorld(true);
 
-    camera.position.x = pointer.x * 0.4;
-    camera.position.y = -pointer.y * 0.28;
+      const movedByScroll = Math.abs(scrollProgress - lastScrollCheck) > 0.002;
+      const movedByDrag = isDragging || Math.abs(dragRotY - prevDragY) > 0.004;
+      if (movedByScroll || movedByDrag) {
+        lastScrollCheck = scrollProgress;
+        if (dragMoved >= 8 || movedByScroll) {
+          updateFrontSectorOnMotion();
+        }
+      }
+      if (!REDUCED) {
+        refreshTileVisuals(now * 0.0014);
+      }
+    } else {
+      const heroScrollRatio = Math.min(1.5, window.scrollY / Math.max(1, window.innerHeight));
+      group.rotation.y = heroScrollRatio * 2.4;
+      group.rotation.x = heroScrollRatio * 0.55;
+      group.position.y = -Math.min(1, heroScrollRatio) * 0.75;
+      group.rotation.z = 0;
+    }
+
+    camera.position.x = 0;
+    camera.position.y = 0;
     camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
+    if (isSectorPlanet) emitActiveSectorProjection();
     if (running) rafId = requestAnimationFrame(frame);
   }
 
@@ -217,7 +671,6 @@ export async function mountScene(container, preset = 'core') {
   }
 
   if (REDUCED) {
-    /* Tek kare: atmosfer korunur, hareket yok */
     renderer.render(scene, camera);
   } else {
     if ('IntersectionObserver' in window) {
@@ -232,21 +685,31 @@ export async function mountScene(container, preset = 'core') {
     start();
   }
 
-  /* ---------- Temizlik ---------- */
-  return function dispose() {
+  function dispose() {
     stop();
     window.removeEventListener('resize', onResize);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('pointermove', onPointerMove);
-    coreGeo.dispose();
-    coreMat.dispose();
-    pGeo.dispose();
-    pMat.dispose();
-    ringGeos.forEach((g) => g.dispose());
-    rings.forEach((r) => r.material.dispose());
-    if (wire) { wire.geometry.dispose(); wire.material.dispose(); }
+    if (isSectorPlanet) {
+      renderer.domElement.removeEventListener('pointerdown', onCanvasDown);
+      renderer.domElement.removeEventListener('contextmenu', onContextMenu);
+      window.removeEventListener('pointermove', onCanvasMove);
+      window.removeEventListener('pointerup', onCanvasUp);
+    }
+    disposableGeos.forEach((g) => g.dispose());
+    disposableMats.forEach((m) => m.dispose());
     renderer.dispose();
     renderer.domElement.remove();
-  };
-}
+  }
 
+  dispose.focusIndex = (idx) => selectFeatureOrTile(idx, -1, true);
+  dispose.setChapter = (idx) => {
+    const fIdx = Math.max(0, Math.min(7, idx));
+    selectedRegionIdx = fIdx;
+    const match = sectorTiles.find((t) => t.featureIdx === fIdx);
+    if (match) selectedTileIdx = match.tileIdx;
+    refreshTileVisuals();
+  };
+
+  return dispose;
+}
