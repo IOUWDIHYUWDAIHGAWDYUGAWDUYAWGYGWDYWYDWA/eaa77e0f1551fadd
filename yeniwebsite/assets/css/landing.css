@@ -65,6 +65,127 @@ code, kbd, .mono {
   top: 16px;
 }
 
+/* Self-contained Navbar & Mobile Menu (independent of main.css changes) */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-h, 68px);
+  background: rgba(7, 9, 14, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand-v {
+  color: var(--accent-2);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  padding: 7px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.dashboard-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: #fff;
+}
+
+.nav-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: var(--nav-h, 68px);
+  left: 0;
+  right: 0;
+  z-index: 99;
+  padding: 16px 24px 24px;
+  background: rgba(7, 9, 14, 0.96);
+  border-bottom: 1px solid var(--border);
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+@media (max-width: 860px) {
+  .nav-links,
+  .dashboard-link {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+
 /* ==========================================================================
    HERO — Asymmetric Split + Live Discord Command Simulator
    ========================================================================== */
