@@ -1,8 +1,21 @@
-'use strict';const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{execFileSync}=require('node:child_process'),{encrypt,decrypt}=require('./scripts/bundle-crypto');let t='';try{t=fs.mkdtempSync(path.join(os.tmpdir(),'vybot-'));const z=path.join(t,'src.zip');execFileSync('python3',['-c',`import os,pathlib,sys,zipfile
-r=pathlib.Path('src')
-with zipfile.ZipFile(sys.argv[1],'w',zipfile.ZIP_DEFLATED) as z:
- for c,d,n in os.walk(r):
-  for f in n:
-   p=pathlib.Path(c)/f
-   if p.is_symlink(): raise ValueError('symlink')
-   z.write(p,p.as_posix())`,z]);const p=fs.readFileSync(z),b=encrypt(p);if(!decrypt(b).equals(p))throw Error('roundtrip failed');fs.writeFileSync('bundle.enc',b,{mode:0o600});console.log('bundle.enc AES-256-GCM hazır');}finally{if(t)fs.rmSync(t,{recursive:true,force:true})}
+'use strict';
+/**
+ * src/ → bundle.enc
+ * Zip'i saf Node ile üretir (python3 gerekmez), AES-256-GCM ile şifreler ve
+ * yazmadan önce çözüp birebir aynı olduğunu doğrular.
+ */
+require('dotenv').config({ quiet: true });   // yerelde .env'den DISCORD_TOKEN
+const fs = require('node:fs');
+const { createZip } = require('./scripts/bundle-zip');
+const { encrypt, decrypt } = require('./scripts/bundle-crypto');
+
+try {
+  const zip = createZip('src');
+  const packed = encrypt(zip);
+  if (!decrypt(packed).equals(zip)) throw new Error('roundtrip failed');
+  fs.writeFileSync('bundle.enc', packed, { mode: 0o600 });
+  console.log(`bundle.enc AES-256-GCM hazır (${zip.length} bayt zip / ${packed.length} bayt paket)`);
+} catch (e) {
+  console.error('Şifreleme hatası:', e.message);
+  process.exit(1);
+}

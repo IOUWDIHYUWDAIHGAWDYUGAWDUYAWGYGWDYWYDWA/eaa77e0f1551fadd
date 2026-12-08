@@ -29,7 +29,7 @@ const REGION_SEEDS = [
   { idx: 4, dir: [0, 0.25, -1],      color: 0xf59e0b, rotY: -Math.PI,           rotX: 0.2 },   // 4: Ekonomi
   { idx: 5, dir: [-0.85, 0.3, -0.5], color: 0xec4899, rotY: -(5 * Math.PI) / 4, rotX: 0.22 },  // 5: Ticket & Rol
   { idx: 6, dir: [-1, -0.25, 0],     color: 0x3b82f6, rotY: -(3 * Math.PI) / 2, rotX: -0.18 }, // 6: Çekiliş
-  { idx: 7, dir: [-0.7, -0.3, 0.7],  color: 0x22d3ee, rotY: -(7 * Math.PI) / 4, rotX: -0.22 }, // 7: Araçlar & Panel
+  { idx: 7, dir: [-0.7, -0.3, 0.7],  color: 0x22d3ee, rotY: -(7 * Math.PI) / 4, rotX: -0.22 }, // 7: Yönetim & Panel
 ].map((s) => {
   const len = Math.hypot(...s.dir);
   return { ...s, norm: s.dir.map((v) => v / len) };
@@ -101,6 +101,10 @@ export async function mountScene(container, preset = 'core', options = {}) {
   let selectedTileIdx = 0;
   let selectedRegionIdx = 0;
   let hoveredTileIdx = -1;
+  let lastHoverPick = 0;
+  const tileMeshes = [];                                  // raycaster için mesh önbelleği
+  const tilesByRegion = REGION_SEEDS.map(() => []);        // bölge → plaka indeksi (her karede filter yok)
+  const pendingTiles = [];                                 // "yakında" plakalar, sadece bunlar nabız atar
 
   let core = null;
   let wire = null;
@@ -307,13 +311,16 @@ export async function mountScene(container, preset = 'core', options = {}) {
   if (isSectorPlanet && sectorTiles.length) {
     // Assign local index per region; outer/extra tiles beyond implemented count become "pending/upcoming" (gray & blinking)
     const implementedCounts = options.implementedCounts || [7, 7, 4, 3, 5, 3, 2, 5];
-    const regionCounters = new Array(8).fill(0);
+    const regionCounters = new Array(REGION_SEEDS.length).fill(0);
     sectorTiles.forEach((t) => {
       const idxInRegion = regionCounters[t.featureIdx]++;
       t.localIdx = idxInRegion;
       const liveLimit = implementedCounts[t.featureIdx] ?? 4;
       t.isPending = idxInRegion >= liveLimit;
       t.mesh.userData.isPending = t.isPending;
+      tileMeshes.push(t.mesh);
+      tilesByRegion[t.featureIdx].push(t);
+      if (t.isPending) pendingTiles.push(t);
     });
 
     const front = sectorTiles.find((t) => t.featureIdx === 0 && !t.isPending) || sectorTiles[0];
@@ -321,68 +328,77 @@ export async function mountScene(container, preset = 'core', options = {}) {
     selectedRegionIdx = front.featureIdx;
   }
 
-  function refreshTileVisuals(blinkPulse = 0.5) {
-    if (!isSectorPlanet) return;
-    sectorTiles.forEach((t) => {
-      const isSelTile = t.tileIdx === selectedTileIdx;
-      const isSelRegion = t.featureIdx === selectedRegionIdx;
-      const isHovTile = t.tileIdx === hoveredTileIdx;
+  // Tek bir plakayı mevcut seçim/hover/nabız durumuna göre boyar.
+  function paintTile(t, pulse) {
+    const isSelTile = t.tileIdx === selectedTileIdx;
+    const isSelRegion = t.featureIdx === selectedRegionIdx;
+    const isHovTile = t.tileIdx === hoveredTileIdx;
 
-      const lift = isSelTile ? 0.085 : isSelRegion ? 0.035 : isHovTile ? 0.03 : 0;
-      t.mesh.position.copy(t.normalDir).multiplyScalar(lift);
+    const lift = isSelTile ? 0.085 : isSelRegion ? 0.035 : isHovTile ? 0.03 : 0;
+    t.mesh.position.copy(t.normalDir).multiplyScalar(lift);
 
-      if (t.isPending) {
-        // Upcoming/pending features: gray and blinking/pulsing
-        const phase = 0.5 + 0.5 * Math.sin(blinkPulse + t.tileIdx * 0.7);
-        if (isSelTile) {
-          t.mat.color.setHex(0x475569);
-          t.mat.emissive.setHex(0x94a3b8);
-          t.mat.emissiveIntensity = 0.45 + phase * 0.35;
-          t.edgeMat.color.setHex(0xf1f5f9);
-          t.edgeMat.opacity = 0.95;
-        } else if (isHovTile) {
-          t.mat.color.setHex(0x3f4c5e);
-          t.mat.emissive.setHex(0x94a3b8);
-          t.mat.emissiveIntensity = 0.4;
-          t.edgeMat.color.setHex(0xe2e8f0);
-          t.edgeMat.opacity = 0.85;
-        } else {
-          t.mat.color.setHex(0x283244);
-          t.mat.emissive.setHex(0x64748b);
-          t.mat.emissiveIntensity = 0.12 + phase * 0.14;
-          t.edgeMat.color.setHex(0x94a3b8);
-          t.edgeMat.opacity = 0.34 + phase * 0.24;
-        }
-        return;
-      }
-
+    if (t.isPending) {
+      // Upcoming/pending features: gray and blinking/pulsing
+      const phase = 0.5 + 0.5 * Math.sin(pulse + t.tileIdx * 0.7);
       if (isSelTile) {
-        t.mat.color.setHex(0x1e3a8a);
-        t.mat.emissive.setHex(t.regionColor);
-        t.mat.emissiveIntensity = 0.9;
-        t.edgeMat.color.setHex(0xffffff);
-        t.edgeMat.opacity = 1.0;
-      } else if (isSelRegion) {
-        t.mat.color.setHex(0x132859);
-        t.mat.emissive.setHex(t.regionColor);
-        t.mat.emissiveIntensity = 0.45;
-        t.edgeMat.color.setHex(t.regionColor);
-        t.edgeMat.opacity = 0.92;
+        t.mat.color.setHex(0x475569);
+        t.mat.emissive.setHex(0x94a3b8);
+        t.mat.emissiveIntensity = 0.45 + phase * 0.35;
+        t.edgeMat.color.setHex(0xf1f5f9);
+        t.edgeMat.opacity = 0.95;
       } else if (isHovTile) {
-        t.mat.color.setHex(0x162b5c);
-        t.mat.emissive.setHex(CYAN);
+        t.mat.color.setHex(0x3f4c5e);
+        t.mat.emissive.setHex(0x94a3b8);
         t.mat.emissiveIntensity = 0.4;
-        t.edgeMat.color.setHex(CYAN);
+        t.edgeMat.color.setHex(0xe2e8f0);
         t.edgeMat.opacity = 0.85;
       } else {
-        t.mat.color.setHex(0x091229);
-        t.mat.emissive.setHex(t.regionColor);
-        t.mat.emissiveIntensity = 0.08;
-        t.edgeMat.color.setHex(t.regionColor);
-        t.edgeMat.opacity = 0.24;
+        t.mat.color.setHex(0x283244);
+        t.mat.emissive.setHex(0x64748b);
+        t.mat.emissiveIntensity = 0.12 + phase * 0.14;
+        t.edgeMat.color.setHex(0x94a3b8);
+        t.edgeMat.opacity = 0.34 + phase * 0.24;
       }
-    });
+      return;
+    }
+
+    if (isSelTile) {
+      t.mat.color.setHex(0x1e3a8a);
+      t.mat.emissive.setHex(t.regionColor);
+      t.mat.emissiveIntensity = 0.9;
+      t.edgeMat.color.setHex(0xffffff);
+      t.edgeMat.opacity = 1.0;
+    } else if (isSelRegion) {
+      t.mat.color.setHex(0x132859);
+      t.mat.emissive.setHex(t.regionColor);
+      t.mat.emissiveIntensity = 0.45;
+      t.edgeMat.color.setHex(t.regionColor);
+      t.edgeMat.opacity = 0.92;
+    } else if (isHovTile) {
+      t.mat.color.setHex(0x162b5c);
+      t.mat.emissive.setHex(CYAN);
+      t.mat.emissiveIntensity = 0.4;
+      t.edgeMat.color.setHex(CYAN);
+      t.edgeMat.opacity = 0.85;
+    } else {
+      t.mat.color.setHex(0x091229);
+      t.mat.emissive.setHex(t.regionColor);
+      t.mat.emissiveIntensity = 0.08;
+      t.edgeMat.color.setHex(t.regionColor);
+      t.edgeMat.opacity = 0.24;
+    }
   }
+
+  function refreshTileVisuals(blinkPulse = 0.5) {
+    if (!isSectorPlanet) return;
+    for (const t of sectorTiles) paintTile(t, blinkPulse);
+  }
+
+  // Kare başına yalnızca "yakında" plakaların nabzı yenilenir; diğerleri durum değişince boyanır.
+  function pulsePendingTiles(blinkPulse) {
+    for (let i = 0; i < pendingTiles.length; i++) paintTile(pendingTiles[i], blinkPulse);
+  }
+
   refreshTileVisuals();
 
   /* Yörünge halkaları (8-gen ince yörünge) */
@@ -433,16 +449,6 @@ export async function mountScene(container, preset = 'core', options = {}) {
   /* ---------- Etkileşim: Raycasting, Sürükle-Döndür & Scroll ---------- */
   const raycaster = isSectorPlanet ? new THREE.Raycaster() : null;
   const rayNdc = new THREE.Vector2();
-  const pointer = { x: 0, y: 0 };
-  const target = { x: 0, y: 0 };
-
-  const onPointerMove = (e) => {
-    target.x = (e.clientX / window.innerWidth - 0.5) * 2;
-    target.y = (e.clientY / window.innerHeight - 0.5) * 2;
-  };
-  if (!REDUCED && window.matchMedia('(pointer: fine)').matches) {
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-  }
 
   let isDragging = false;
   let dragPrevX = 0;
@@ -456,12 +462,22 @@ export async function mountScene(container, preset = 'core', options = {}) {
   let idleYaw = 0;
 
   let scrollProgress = 0;
-  const onScroll = () => {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    scrollProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+  let scrollMax = 1;
+  // scrollHeight her scroll olayında okunursa zorunlu yeniden düzen (reflow) tetikler; bir kez ölçülür.
+  const measureScroll = () => {
+    scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   };
+  const onScroll = () => {
+    scrollProgress = Math.max(0, Math.min(1, window.scrollY / scrollMax));
+  };
+  measureScroll();
   onScroll();
   if (!REDUCED) window.addEventListener('scroll', onScroll, { passive: true });
+  // Yazı tipi/görsel yüklenince sayfa yüksekliği değişir; önbelleklenen ölçü o zaman tazelenir.
+  const scrollRO = 'ResizeObserver' in window
+    ? new ResizeObserver(() => { measureScroll(); onScroll(); })
+    : null;
+  if (scrollRO) scrollRO.observe(document.documentElement);
 
   const pickSectorAt = (clientX, clientY) => {
     if (!raycaster) return null;
@@ -469,7 +485,7 @@ export async function mountScene(container, preset = 'core', options = {}) {
     rayNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     rayNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(rayNdc, camera);
-    const hits = raycaster.intersectObjects(sectorTiles.map((t) => t.mesh), false);
+    const hits = raycaster.intersectObjects(tileMeshes, false);
     if (hits.length > 0 && typeof hits[0].object.userData.tileIdx === 'number') {
       return {
         tileIdx: hits[0].object.userData.tileIdx,
@@ -479,8 +495,15 @@ export async function mountScene(container, preset = 'core', options = {}) {
     return null;
   };
 
+  const notifyActive = (featureIdx, tileIdx) => {
+    if (typeof options.onActiveChange !== 'function') return;
+    const regionTiles = tilesByRegion[featureIdx] || [];
+    const localIdx = Math.max(0, regionTiles.findIndex((t) => t.tileIdx === tileIdx));
+    options.onActiveChange(featureIdx, tileIdx, localIdx, regionTiles.length);
+  };
+
   const selectFeatureOrTile = (featureIdx, tileIdx = -1, rotateToFront = false) => {
-    const fIdx = Math.max(0, Math.min(7, featureIdx));
+    const fIdx = Math.max(0, Math.min(REGION_SEEDS.length - 1, featureIdx));
     selectedRegionIdx = fIdx;
     if (tileIdx >= 0) {
       selectedTileIdx = tileIdx;
@@ -496,11 +519,7 @@ export async function mountScene(container, preset = 'core', options = {}) {
       targetDragRotY = s.rotY - scrollYaw;
       targetDragRotX = s.rotX;
     }
-    if (typeof options.onActiveChange === 'function') {
-      const regionTiles = sectorTiles.filter((t) => t.featureIdx === fIdx);
-      const localIdx = Math.max(0, regionTiles.findIndex((t) => t.tileIdx === selectedTileIdx));
-      options.onActiveChange(fIdx, selectedTileIdx, localIdx, regionTiles.length);
-    }
+    notifyActive(fIdx, selectedTileIdx);
   };
 
   const onCanvasDown = (e) => {
@@ -525,6 +544,10 @@ export async function mountScene(container, preset = 'core', options = {}) {
       targetDragRotY += dx * 0.011;
       targetDragRotX = Math.max(-1.05, Math.min(1.05, targetDragRotX + dy * 0.009));
     } else if (e.target === renderer.domElement) {
+      // Hover seçimi ~55 ms'de bir: her pointermove'da 92 plaka ışın testi yapılmasın.
+      const pickNow = e.timeStamp || performance.now();
+      if (pickNow - lastHoverPick < 55) return;
+      lastHoverPick = pickNow;
       const hit = pickSectorAt(e.clientX, e.clientY);
       const hitTile = hit ? hit.tileIdx : -1;
       if (hitTile !== hoveredTileIdx) {
@@ -561,6 +584,8 @@ export async function mountScene(container, preset = 'core', options = {}) {
     camera.aspect = width() / height();
     camera.updateProjectionMatrix();
     renderer.setSize(width(), height());
+    measureScroll();
+    onScroll();
   };
   window.addEventListener('resize', onResize);
 
@@ -586,11 +611,7 @@ export async function mountScene(container, preset = 'core', options = {}) {
       selectedTileIdx = bestTile.tileIdx;
       selectedRegionIdx = bestTile.featureIdx;
       refreshTileVisuals();
-      if (typeof options.onActiveChange === 'function') {
-        const regionTiles = sectorTiles.filter((t) => t.featureIdx === bestTile.featureIdx);
-        const localIdx = Math.max(0, regionTiles.findIndex((t) => t.tileIdx === bestTile.tileIdx));
-        options.onActiveChange(bestTile.featureIdx, bestTile.tileIdx, localIdx, regionTiles.length);
-      }
+      notifyActive(bestTile.featureIdx, bestTile.tileIdx);
     }
   }
 
@@ -616,11 +637,7 @@ export async function mountScene(container, preset = 'core', options = {}) {
   function frame(now) {
     rafId = 0;
     if (!running) return;
-    const dt = Math.min(48, now - last || 16);
     last = now;
-
-    pointer.x += (target.x - pointer.x) * 0.04;
-    pointer.y += (target.y - pointer.y) * 0.04;
 
     if (isSectorPlanet) {
       // No idle auto-rotation: only rotate when the user scrolls or drags
@@ -643,7 +660,7 @@ export async function mountScene(container, preset = 'core', options = {}) {
         }
       }
       if (!REDUCED) {
-        refreshTileVisuals(now * 0.0014);
+        pulsePendingTiles(now * 0.0014);
       }
     } else {
       const heroScrollRatio = Math.min(1.5, window.scrollY / Math.max(1, window.innerHeight));
@@ -670,18 +687,22 @@ export async function mountScene(container, preset = 'core', options = {}) {
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
   }
 
+  let sceneIO = null;
+  const onVisibility = () => {
+    if (document.hidden) stop(); else start();
+  };
+
   if (REDUCED) {
     renderer.render(scene, camera);
   } else {
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
+      sceneIO = new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
         if (visible) start(); else stop();
-      }, { threshold: 0.02 }).observe(container);
+      }, { threshold: 0.02 });
+      sceneIO.observe(container);
     }
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stop(); else start();
-    });
+    document.addEventListener('visibilitychange', onVisibility);
     start();
   }
 
@@ -689,7 +710,9 @@ export async function mountScene(container, preset = 'core', options = {}) {
     stop();
     window.removeEventListener('resize', onResize);
     window.removeEventListener('scroll', onScroll);
-    window.removeEventListener('pointermove', onPointerMove);
+    document.removeEventListener('visibilitychange', onVisibility);
+    if (sceneIO) { sceneIO.disconnect(); sceneIO = null; }
+    if (scrollRO) { scrollRO.disconnect(); }
     if (isSectorPlanet) {
       renderer.domElement.removeEventListener('pointerdown', onCanvasDown);
       renderer.domElement.removeEventListener('contextmenu', onContextMenu);
@@ -704,7 +727,7 @@ export async function mountScene(container, preset = 'core', options = {}) {
 
   dispose.focusIndex = (idx) => selectFeatureOrTile(idx, -1, true);
   dispose.setChapter = (idx) => {
-    const fIdx = Math.max(0, Math.min(7, idx));
+    const fIdx = Math.max(0, Math.min(REGION_SEEDS.length - 1, idx));
     selectedRegionIdx = fIdx;
     const match = sectorTiles.find((t) => t.featureIdx === fIdx);
     if (match) selectedTileIdx = match.tileIdx;

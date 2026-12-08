@@ -303,7 +303,7 @@
 
   const renderScene = (key) => {
     const scene = SCENES[key] || SCENES.rank;
-    activeKey = key;
+    activeKey = SCENES[key] ? key : 'rank';
     const lang = getLang();
     if (channelLabel) channelLabel.textContent = scene.channel[lang] || scene.channel.en;
     if (cmdInput) cmdInput.textContent = scene.input;
@@ -322,17 +322,25 @@
   renderScene('rank');
 
   /* ---------- Interactive Security Shield Toggles ---------- */
-  document.querySelectorAll('.shield-toggle-btn').forEach((btn) => {
+  const shieldLabel = (active) => {
+    if (getLang() === 'tr') return active ? 'AKTİF' : 'PASİF';
+    return active ? 'ACTIVE' : 'PAUSED';
+  };
+  const shieldButtons = document.querySelectorAll('.shield-toggle-btn');
+  const syncShieldLabels = () => {
+    shieldButtons.forEach((btn) => {
+      btn.textContent = shieldLabel(btn.getAttribute('aria-pressed') === 'true');
+    });
+  };
+  shieldButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const pressed = btn.getAttribute('aria-pressed') === 'true';
-      const next = !pressed;
+      const next = btn.getAttribute('aria-pressed') !== 'true';
       btn.setAttribute('aria-pressed', String(next));
-      const lang = getLang();
-      btn.textContent = next
-        ? lang === 'tr' ? 'AKTİF' : 'ACTIVE'
-        : lang === 'tr' ? 'PASİF' : 'PAUSED';
+      btn.textContent = shieldLabel(next);
     });
   });
+  // Dil değişince aç/kapa düğmelerinin etiketleri de güncellenir (önceden eski dilde kalıyordu).
+  window.addEventListener('vybot:langchange', syncShieldLabels);
 
   /* ---------- Interactive Music Queue Switcher ---------- */
   const trackNameEl = document.getElementById('demo-track-name');
