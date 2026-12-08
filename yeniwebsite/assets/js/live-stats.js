@@ -59,6 +59,7 @@
     const m = Math.floor((sec % 3600) / 60);
     if (d > 0) return `${d} gün ${h} sa`;
     if (h > 0) return `${h} sa ${m} dk`;
+    if (m < 1) return '<1 dk';
     return `${m} dk`;
   }
 
@@ -82,7 +83,7 @@
 
     const up = humanUptime(telemetry.uptimeSeconds ?? bot.uptimeSeconds);
     setText(state.uptime, up ? `Çalışma süresi ${up}` : 'Çalışma süresi —');
-    setText(state.ping, Number.isFinite(bot.ping) ? `Gecikme ${Math.round(bot.ping)} ms` : 'Gecikme —');
+    setText(state.ping, Number.isFinite(bot.ping) && bot.ping > 0 ? `Gecikme ${Math.round(bot.ping)} ms` : 'Gecikme —');
     setText(state.updated, Number.isFinite(updatedAt) ? `Son sinyal ${agoText(age)}` : 'Son sinyal yok');
 
     if (age > STALE_MS) {
@@ -119,8 +120,10 @@
   function fromLiveData() {
     if (!cfg.liveDataUrl) return Promise.reject(new Error('liveDataUrl tanımlı değil'));
     const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), cfg.liveDataTimeoutMs || 8000));
+    // Cache-buster: raw.githubusercontent.com ayni URL'yi dakikalarca cache'liyor.
+    const url = cfg.liveDataUrl + (cfg.liveDataUrl.includes('?') ? '&' : '?') + '_=' + Date.now();
     return Promise.race([
-      fetch(cfg.liveDataUrl, { cache: 'no-store' }).then((r) => {
+      fetch(url, { cache: 'no-store' }).then((r) => {
         if (!r.ok) throw new Error('http ' + r.status);
         return r.json();
       }),
