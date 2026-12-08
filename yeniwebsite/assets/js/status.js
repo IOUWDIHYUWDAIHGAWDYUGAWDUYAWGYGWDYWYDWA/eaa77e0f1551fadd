@@ -61,6 +61,22 @@
         const totalMembers = guilds.reduce((sum, g) => sum + (g.memberCount || 0), 0);
         const serverCount = typeof bot.guildCount === 'number' ? bot.guildCount : guilds.length;
         const updated = data.updatedAt ? new Date(data.updatedAt) : null;
+        const ageMs = updated ? Date.now() - updated.getTime() : Infinity;
+        const STALE_MS = (cfg.statusMaxAgeMs || 15 * 60 * 1000);
+
+        // Eski sinyal “her şey çalışıyor” diye gösterilmez.
+        if (updated && ageMs > STALE_MS) {
+          const mins = Math.round(ageMs / 60000);
+          setBanner('error', 'Durum verisi güncel değil',
+            `Son sinyal ${mins} dakika önce geldi; botun şu anki durumu bilinmiyor`);
+          cards.forEach((c) => setCard(c.dataset.service, 'unknown', c.dataset.service === 'web' ? 'Statik site çalışıyor' : undefined));
+          if (note) {
+            note.hidden = false;
+            note.innerHTML =
+              'Bayat veriyle “çalışıyor” demiyoruz. Bot yeniden bağlandığında bu sayfa kendiliğinden güncellenir.';
+          }
+          return;
+        }
 
         if (botOnline) {
           setBanner('ok', 'Tüm sistemler çalışıyor', updated

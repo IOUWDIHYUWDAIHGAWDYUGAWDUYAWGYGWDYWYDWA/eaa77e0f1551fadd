@@ -1187,3 +1187,156 @@ code, kbd, .mono {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   V3 — CANLI TELEMETRİ ŞERİDİ (bot → site gerçek sayaçlar)
+   ========================================================================== */
+.v3-live {
+  position: relative;
+  padding: 84px 0 24px;
+  background:
+    radial-gradient(900px 320px at 18% 0%, rgba(34, 211, 238, 0.08), transparent 70%),
+    linear-gradient(180deg, rgba(15, 20, 32, 0.7), rgba(7, 9, 14, 0));
+  border-top: 1px solid var(--border);
+}
+
+.v3-live-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.v3-live-copy { max-width: 640px; }
+
+.v3-live-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 12px;
+}
+
+.v3-live-state { display: inline-flex; align-items: center; gap: 8px; }
+
+.v3-live-state::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.v3-live-state[data-tone="live"]::before {
+  background: var(--ok);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+}
+
+.v3-live-state[data-tone="stale"]::before {
+  background: var(--warn);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+}
+
+.v3-live-state[data-tone="offline"]::before { background: var(--danger); }
+
+.v3-live h2 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.v3-live-copy p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.v3-live-link {
+  color: var(--accent-2);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms ease, color 160ms ease;
+  white-space: nowrap;
+}
+
+.v3-live-link:hover,
+.v3-live-link:focus-visible {
+  border-color: currentColor;
+}
+
+.v3-live-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.v3-live-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(21, 28, 44, 0.9), rgba(15, 20, 32, 0.6));
+}
+
+.v3-live-card > span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+.v3-live-card > strong {
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.v3-live-card > small {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.v3-live-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 18px 0 6px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.v3-live-foot span { white-space: nowrap; }
+
+.v3-live-note {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-3);
+  max-width: 780px;
+}
+
+@media (max-width: 900px) {
+  .v3-live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .v3-live { padding-top: 64px; }
+  .v3-live-grid { grid-template-columns: 1fr; }
+}

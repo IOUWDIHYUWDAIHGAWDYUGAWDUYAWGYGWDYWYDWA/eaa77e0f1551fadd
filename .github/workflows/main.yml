@@ -72,6 +72,10 @@ jobs:
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # live-data dalına GERÇEK telemetri yazılabilmesi için gerekli:
+          # bu değişken olmadan bot → site senkronu sessizce atlanıyordu.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set +e
           timeout 17700 node --require ./bridge/cloudflare-management.cjs src/index.js

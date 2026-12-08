@@ -119,6 +119,50 @@
       </div>
     </section>
 
+    <!-- ================= CANLI TELEMETRİ (bot → site) ================= -->
+    <section class="v3-live" id="live" aria-labelledby="live-title" data-live-band>
+      <div class="container">
+        <div class="v3-live-head">
+          <div class="v3-live-copy">
+            <span class="v3-live-eyebrow"><span class="v3-live-state" data-live="state" data-tone="loading">Bağlantı kuruluyor</span></span>
+            <h2 id="live-title" data-i18n="live.title">Numbers the bot actually produced.</h2>
+            <p data-i18n="live.lead">Every figure below comes from the running bot: the servers it is connected to, the people it reaches, the commands it executed and the AI replies it produced. Nothing here is estimated.</p>
+          </div>
+          <a class="v3-live-link" href="status/" data-i18n="live.status">Open status page</a>
+        </div>
+
+        <div class="v3-live-grid">
+          <article class="v3-live-card">
+            <span data-i18n="live.servers">Discord servers</span>
+            <strong data-live="guilds">—</strong>
+            <small data-i18n="live.servers.desc">Servers the bot is in right now</small>
+          </article>
+          <article class="v3-live-card">
+            <span data-i18n="live.members">People reached</span>
+            <strong data-live="members">—</strong>
+            <small data-i18n="live.members.desc">Members inside those servers</small>
+          </article>
+          <article class="v3-live-card">
+            <span data-i18n="live.commands">Commands executed</span>
+            <strong data-live="commands">—</strong>
+            <small data-i18n="live.commands.desc">Slash commands handled since the last restart</small>
+          </article>
+          <article class="v3-live-card">
+            <span data-i18n="live.ai">AI answers</span>
+            <strong data-live="ai">—</strong>
+            <small data-i18n="live.ai.desc">Model replies delivered in chat</small>
+          </article>
+        </div>
+
+        <p class="v3-live-foot">
+          <span data-live="uptime">Çalışma süresi —</span>
+          <span data-live="ping">Gecikme —</span>
+          <span data-live="updated">Son sinyal yok</span>
+        </p>
+        <p class="v3-live-note" data-live="note"></p>
+      </div>
+    </section>
+
     <!-- ================= IMMERSIVE 100VH 3D HEXAGONAL PLANET + LEADER-LINE CALLOUT ================= -->
     <section class="v2-core-section" id="core-explorer">
       <div class="v2-scrolly-wrap">
@@ -230,7 +274,8 @@
   <script src="assets/js/data/config.js"></script>
   <script src="assets/js/data/i18n.js"></script>
   <script type="module" src="assets/js/ui.js?v=2.0.0"></script>
-  <script src="assets/js/landing-simulator.js?v=2.0.0"></script>
+  <script src="assets/js/landing-simulator.js?v=3.0.0"></script>
+  <script src="assets/js/live-stats.js?v=3.0.0" defer></script>
   <script type="module">
     document.addEventListener('contextmenu', (e) => e.preventDefault());
     const CORE_DATA = [
