@@ -3,7 +3,7 @@
 // Rebuild: npm run inventory
 
 export const INVENTORY_META = {
-  commandCount: 37,
+  commandCount: 36,
   categoryCount: 9,
   aiToolCount: 21,
   securityGuardCount: 4,
@@ -18,7 +18,7 @@ export const CATEGORIES = [
   { id: "cekilis", label: { tr: "Çekiliş", en: "Giveaway" }, count: 1 },
   { id: "roller", label: { tr: "Roller", en: "Roles" }, count: 1 },
   { id: "ticket", label: { tr: "Ticket", en: "Tickets" }, count: 1 },
-  { id: "arac", label: { tr: "Araçlar", en: "Utilities" }, count: 10 },
+  { id: "arac", label: { tr: "Araçlar", en: "Utilities" }, count: 9 },
 ];
 
 export const COMMANDS = [
@@ -84,15 +84,6 @@ export const COMMANDS = [
     permission: { tr: "Herkes", en: "Everyone" },
     options: [],
     source: "src/commands/utility/davet.js",
-  },
-  {
-    name: "deneme-komut",
-    category: "arac",
-    desc: { tr: "Geçici kanıt komutu: site envanterinin bottan geldiğini gösterir.", en: "Geçici kanıt komutu: site envanterinin bottan geldiğini gösterir." },
-    usage: "/deneme-komut",
-    permission: { tr: "Herkes", en: "Everyone" },
-    options: [],
-    source: "src/commands/utility/deneme-komut.js",
   },
   {
     name: "dogrulama-kur",
