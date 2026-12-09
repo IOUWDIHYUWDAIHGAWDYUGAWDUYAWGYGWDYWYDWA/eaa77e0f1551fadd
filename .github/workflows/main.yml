@@ -61,7 +61,7 @@ jobs:
       # bot yeni komut kazanıp `npm run inventory` atlanmışsa iş akışı kırılır.
       - name: Site envanteri bot kayıt defteriyle aynı mı
         run: npm run inventory:check
-      - name: 34 slash komutunu kaydet
+      - name: Tüm slash komutlarını kaydet
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           CLIENT_ID: ${{ secrets.CLIENT_ID }}

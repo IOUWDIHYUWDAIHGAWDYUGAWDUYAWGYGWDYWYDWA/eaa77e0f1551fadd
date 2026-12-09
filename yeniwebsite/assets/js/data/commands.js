@@ -3,14 +3,14 @@
 // Rebuild: npm run inventory
 
 export const INVENTORY_META = {
-  commandCount: 36,
+  commandCount: 39,
   categoryCount: 9,
-  aiToolCount: 21,
+  aiToolCount: 22,
   securityGuardCount: 4,
 };
 
 export const CATEGORIES = [
-  { id: "moderasyon", label: { tr: "Moderasyon", en: "Moderation" }, count: 7 },
+  { id: "moderasyon", label: { tr: "Moderasyon", en: "Moderation" }, count: 9 },
   { id: "guvenlik", label: { tr: "Güvenlik", en: "Security" }, count: 4 },
   { id: "muzik", label: { tr: "Müzik", en: "Music" }, count: 4 },
   { id: "seviye", label: { tr: "Seviye", en: "Leveling" }, count: 3 },
@@ -18,10 +18,19 @@ export const CATEGORIES = [
   { id: "cekilis", label: { tr: "Çekiliş", en: "Giveaway" }, count: 1 },
   { id: "roller", label: { tr: "Roller", en: "Roles" }, count: 1 },
   { id: "ticket", label: { tr: "Ticket", en: "Tickets" }, count: 1 },
-  { id: "arac", label: { tr: "Araçlar", en: "Utilities" }, count: 9 },
+  { id: "arac", label: { tr: "Araçlar", en: "Utilities" }, count: 10 },
 ];
 
 export const COMMANDS = [
+  {
+    name: "anket",
+    category: "arac",
+    desc: { tr: "Kanala canlı sonuçlu bir anket açar.", en: "Opens a live-result poll." },
+    usage: "/anket <soru> <secenek1> <secenek2> [secenek3] [secenek4] [secenek5] [sure] [coklu]",
+    permission: { tr: "Herkes", en: "Everyone" },
+    options: [{"name":"soru","type":"metin","required":true,"description":"Anket sorusu","choices":[],"options":[]},{"name":"secenek1","type":"metin","required":true,"description":"1. seçenek","choices":[],"options":[]},{"name":"secenek2","type":"metin","required":true,"description":"2. seçenek","choices":[],"options":[]},{"name":"secenek3","type":"metin","required":false,"description":"3. seçenek (isteğe bağlı)","choices":[],"options":[]},{"name":"secenek4","type":"metin","required":false,"description":"4. seçenek (isteğe bağlı)","choices":[],"options":[]},{"name":"secenek5","type":"metin","required":false,"description":"5. seçenek (isteğe bağlı)","choices":[],"options":[]},{"name":"sure","type":"sayı","required":false,"description":"Anket kaç saat açık kalsın? (varsayılan 24)","choices":[],"options":[]},{"name":"coklu","type":"evet/hayır","required":false,"description":"Birden fazla seçenek işaretlenebilsin mi?","choices":[],"options":[]}],
+    source: "src/commands/utility/anket.js",
+  },
   {
     name: "bakiye",
     category: "ekonomi",
@@ -311,6 +320,15 @@ export const COMMANDS = [
     source: "src/commands/moderation/uyar.js",
   },
   {
+    name: "uyari-kaldir",
+    category: "moderasyon",
+    desc: { tr: "Sicildeki bir uyarıyı numarasıyla siler.", en: "Removes one warning by case number." },
+    usage: "/uyari-kaldir <id>",
+    permission: { tr: "Üyeleri Sustur", en: "Timeout Members" },
+    options: [{"name":"id","type":"sayı","required":true,"description":"Silinecek uyarının ceza numarası (/sicil ile görünür)","choices":[],"options":[]}],
+    source: "src/commands/moderation/uyari-kaldir.js",
+  },
+  {
     name: "yardim",
     category: "arac",
     desc: { tr: "vybot fotoğraflı ve butonlu interaktif yardım menüsünü açar.", en: "Interactive image command guide." },
@@ -318,6 +336,15 @@ export const COMMANDS = [
     permission: { tr: "Herkes", en: "Everyone" },
     options: [],
     source: "src/commands/utility/yardim.js",
+  },
+  {
+    name: "yavaslat",
+    category: "moderasyon",
+    desc: { tr: "Bir kanalın yavaş modunu ayarlar veya kapatır.", en: "Sets or clears channel slow mode." },
+    usage: "/yavaslat <saniye> [kanal]",
+    permission: { tr: "Kanalları Yönet", en: "Manage Channels" },
+    options: [{"name":"saniye","type":"sayı","required":true,"description":"Yavaş mod süresi (0 = kapalı)","choices":[],"options":[]},{"name":"kanal","type":"kanal","required":false,"description":"Hedef kanal (boşsa bu kanal)","choices":[],"options":[]}],
+    source: "src/commands/moderation/yavaslat.js",
   },
   {
     name: "yazi-tura",

@@ -107,7 +107,20 @@
     },
     "kuyruk": {
       "desc": "Visual music queue."
+    },
+    "anket": {
+      "desc": "Opens a live-result poll."
+    },
+    "yavaslat": {
+      "desc": "Sets or clears channel slow mode."
+    },
+    "uyari-kaldir": {
+      "desc": "Removes one warning by case number."
     }
   },
-  "aiTools": {}
+  "aiTools": {
+    "create_poll": {
+      "desc": "Opens a live poll in a channel."
+    }
+  }
 }

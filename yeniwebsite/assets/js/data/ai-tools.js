@@ -2,7 +2,7 @@
 // Source: src/utils/groqManager.js DISCORD_TOOLS (the tools the AI can call).
 // Rebuild: npm run inventory
 
-export const AI_TOOL_COUNT = 21;
+export const AI_TOOL_COUNT = 22;
 
 export const AI_TOOLS = [
   { name: "lookup_member", desc: { tr: "Sunucudaki herhangi bir üyeyi kullanıcı adı, görünen ad, etiket veya ID ile araştırır; rollerini, yetkilerini, seviyesini, bakiyesini ve sicil kayıtlarını döner", en: "Sunucudaki herhangi bir üyeyi kullanıcı adı, görünen ad, etiket veya ID ile araştırır; rollerini, yetkilerini, seviyesini, bakiyesini ve sicil kayıtlarını döner" } },
@@ -10,6 +10,7 @@ export const AI_TOOLS = [
   { name: "mod_action", desc: { tr: "Sunucuda moderasyon işlemi yapar (timeout, untimeout, warn, kick, ban, purge). YALNIZCA komutu isteyen kullanıcının Discord yetkisi varsa çalışır.", en: "Sunucuda moderasyon işlemi yapar (timeout, untimeout, warn, kick, ban, purge). YALNIZCA komutu isteyen kullanıcının Discord yetkisi varsa çalışır." } },
   { name: "manage_role", desc: { tr: "Bir üyeye rol verir veya alır. YALNIZCA isteyen kullanıcıda Rolleri Yönet (ManageRoles) yetkisi varsa çalışır.", en: "Bir üyeye rol verir veya alır. YALNIZCA isteyen kullanıcıda Rolleri Yönet (ManageRoles) yetkisi varsa çalışır." } },
   { name: "send_channel_message", desc: { tr: "Belirtilen metin kanalına mesaj veya duyuru gönderir. content alanına kullanıcının ham cümlesini değil, gönderilecek düzgün metni yaz. İsteyen kullanıcıda Mesaj", en: "Belirtilen metin kanalına mesaj veya duyuru gönderir. content alanına kullanıcının ham cümlesini değil, gönderilecek düzgün metni yaz. İsteyen kullanıcıda Mesaj" } },
+  { name: "create_poll", desc: { tr: "Kanala canlı sonuçlu bir anket (poll) açar. En az 2, en fazla 5 seçenek ver.", en: "Opens a live poll in a channel." } },
   { name: "create_role", desc: { tr: "Yeni rol oluşturur (renk, ayrı gösterme/hoist, yönetici yetkisi, en üste taşıma ve atama).", en: "Yeni rol oluşturur (renk, ayrı gösterme/hoist, yönetici yetkisi, en üste taşıma ve atama)." } },
   { name: "edit_role", desc: { tr: "Mevcut bir rolü düzenler (ad, renk, hoist/ayrı gösterme, yönetici, sıra).", en: "Mevcut bir rolü düzenler (ad, renk, hoist/ayrı gösterme, yönetici, sıra)." } },
   { name: "delete_role", desc: { tr: "Mevcut bir rolü siler (ManageRoles gerekir).", en: "Mevcut bir rolü siler (ManageRoles gerekir)." } },
