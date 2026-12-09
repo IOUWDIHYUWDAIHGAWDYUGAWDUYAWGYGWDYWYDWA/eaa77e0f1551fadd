@@ -37,8 +37,21 @@ window.VYBOT_CONFIG = {
   // Server-side panel API'si hazır olduğunda burada kullanılacak.
   dashboardApiUrl: '',
 
-  // Sabit named-tunnel URL'si (domain bağlanınca doldurulur). Boşsa live-data/tunnel.json okunur.
-  botApiUrl: '',
+  // Çalışan botun HTTP API adresi (ör. "https://panel.example.com" veya
+  // yerel test için "http://127.0.0.1:8787").
+  // Boşsa site yalnızca yayınlanan sinyali okur.
+  // Sayfaya ?bridge=<adres> ekleyerek anlık olarak da bağlanabilirsin:
+  //   index.html?bridge=http://127.0.0.1:8787
+  botApiUrl: (function () {
+    try {
+      const q = new URLSearchParams(location.search).get('bridge');
+      if (!q) return '';
+      const u = new URL(q, location.href);
+      return u.origin === 'null' ? '' : u.href.replace(/\/+$/, '');
+    } catch (e) {
+      return '';
+    }
+  })(),
 
   tunnelUrl:
     'https://raw.githubusercontent.com/IOUWDIHYUWDAIHGAWDYUGAWDUYAWGYGWDYWYDWA/eaa77e0f1551fadd/live-data/tunnel.json',

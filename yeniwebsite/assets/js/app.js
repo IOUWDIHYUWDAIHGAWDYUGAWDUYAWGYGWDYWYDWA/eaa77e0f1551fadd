@@ -1,7 +1,9 @@
 import { COMMANDS, CATEGORIES } from './data/commands.js';
 const cfg = window.VYBOT_CONFIG || {};
 const root = new URL('../../', import.meta.url);
-const apiRoot = new URL(cfg.apiBase || 'api/', root);
+// Köprü adresi verildiyse panel çağrıları da botun kendi API'sine gider.
+const apiHost = String(cfg.dashboardApiUrl || cfg.botApiUrl || '').replace(/\/+$/, '');
+const apiRoot = apiHost ? new URL(apiHost + '/api/') : new URL(cfg.apiBase || 'api/', root);
 const $ = (s, parent = document) => parent.querySelector(s);
 const $$ = (s, parent = document) => [...parent.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -64,7 +66,10 @@ async function initStatus(){
  let busy=false;
  async function run(){
   if(busy)return;busy=true;const button=$('#refresh-status');button.disabled=true;button.textContent='Kontrol ediliyor…';
-  const feed=async()=>{if(cfg.liveDataUrl){const r=await fetch(cfg.liveDataUrl,{cache:'no-store',signal:AbortSignal.timeout(cfg.liveDataTimeoutMs||8000)});if(!r.ok)throw new Error('Veri kaynağına ulaşılamadı.');return r.json();}return api('status');};
+  const feed=async()=>{
+   if(window.VybotBridge&&window.VybotBridge.loadLive){const res=await window.VybotBridge.loadLive();return res.data;}
+   if(cfg.liveDataUrl){const r=await fetch(cfg.liveDataUrl,{cache:'no-store',signal:AbortSignal.timeout(cfg.liveDataTimeoutMs||8000)});if(!r.ok)throw new Error('Veri kaynağına ulaşılamadı.');return r.json();}
+   return api('status');};
   const [status,health]=await Promise.allSettled([feed(),api('health')]);
   let result;
   if(status.status==='fulfilled'){result=assessStatus(status.value);$('#status-time').textContent=status.value.updatedAt?'Kaynak zamanı: '+new Date(status.value.updatedAt).toLocaleString('tr-TR'):'Kaynak zamanı yayımlanmadı.';}else{result={state:'unknown',title:'Canlı durum verisi yok',detail:'Veri kaynağı bağlı değil veya şu anda yanıt vermiyor. Bu, botun kesin olarak çevrimdışı olduğu anlamına gelmez.'};$('#status-time').textContent='Son kontrol: '+new Date().toLocaleString('tr-TR');}

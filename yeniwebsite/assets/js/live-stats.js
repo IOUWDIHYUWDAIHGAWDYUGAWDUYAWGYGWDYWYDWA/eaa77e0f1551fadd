@@ -95,7 +95,8 @@
       `${boots} restarts · counters kept`);
   }
 
-  function render(payload) {
+  function render(payload, source) {
+    const via = window.VybotBridge && source ? window.VybotBridge.sourceLabel(source) : '';
     const bot = (payload && payload.bot) || {};
     const guilds = Object.values((payload && payload.guilds) || {});
     const telemetry = bot.telemetry || {};
@@ -168,8 +169,8 @@
       setText(
         state.note,
         L(
-          'Bu sayılar botun kendi sayaçlarından gelir. Sayaçlar SQLite\'ta saklanır: bot yeniden başladığında da toplamlar korunur.',
-          'These numbers come from the bot\'s own counters. The counters live in SQLite, so the totals are kept when the bot restarts.'
+          'Bu sayılar botun kendi sayaçlarından gelir. Sayaçlar SQLite\'ta saklanır: bot yeniden başladığında da toplamlar korunur.' + (via ? ' ' + via + '.' : ''),
+          'These numbers come from the bot\'s own counters. The counters live in SQLite, so the totals are kept when the bot restarts.' + (via ? ' ' + via + '.' : '')
         )
       );
     }
@@ -189,7 +190,12 @@
     setText(state.note, message);
   }
 
+  // Kaynak sırası: çalışan botun API'si → botun yayınladığı son sinyal.
+  // Hangi kaynağın kullanıldığı ekranda yazılır (uydurma yok).
   function fromLiveData() {
+    if (window.VybotBridge && typeof window.VybotBridge.loadLive === 'function') {
+      return window.VybotBridge.loadLive();
+    }
     if (!cfg.liveDataUrl) return Promise.reject(new Error('liveDataUrl tanımlı değil'));
     const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), cfg.liveDataTimeoutMs || 8000));
     // Cache-buster: raw.githubusercontent.com ayni URL'yi dakikalarca cache'liyor.
@@ -200,7 +206,7 @@
         return r.json();
       }),
       timeout,
-    ]);
+    ]).then((data) => ({ data, source: 'snapshot' }));
   }
 
   let busy = false;
@@ -209,7 +215,8 @@
     if (busy) return;
     busy = true;
     try {
-      render(await fromLiveData());
+      const res = await fromLiveData();
+      render(res.data, res.source);
     } catch (e) {
       clear(L(
         'Bot sinyali okunamadı. Tahmini sayı göstermek yerine hiç sayı gösterilmiyor.',

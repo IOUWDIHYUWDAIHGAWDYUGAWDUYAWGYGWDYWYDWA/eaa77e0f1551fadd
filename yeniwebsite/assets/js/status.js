@@ -46,14 +46,19 @@
       setTimeout(() => reject(new Error('timeout')), cfg.liveDataTimeoutMs || 8000)
     );
 
-    return Promise.race([
-      fetch(cfg.liveDataUrl, { cache: 'no-store' }).then((r) => {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.json();
-      }),
-      timeout,
-    ])
-      .then((data) => {
+    const bridge = window.VybotBridge;
+    const request = bridge && bridge.loadLive
+      ? bridge.loadLive({ timeoutMs: cfg.liveDataTimeoutMs || 8000 })
+      : Promise.race([
+        fetch(cfg.liveDataUrl, { cache: 'no-store' }).then((r) => {
+          if (!r.ok) throw new Error('http ' + r.status);
+          return r.json();
+        }),
+        timeout,
+      ]).then((data) => ({ data, source: 'snapshot' }));
+
+    return request
+      .then(({ data, source }) => {
         const guilds = Object.values(data.guilds || {});
         const bot = data.bot || {};
         const hasBotPayload = Boolean(data.updatedAt) || typeof bot.guildCount === 'number' || typeof bot.ping === 'number';
@@ -97,7 +102,10 @@
         if (note) {
           note.hidden = false;
           note.innerHTML =
-            'Canlı veri kaynağı: botun live-data dalındaki live-data.json dosyası. Bu sayfa her 10 saniyede bir yenilenir.';
+            (source === 'api'
+              ? 'Canlı veri kaynağı: çalışan botun kendi HTTP API’si (<code>/api/live</code>). Sayılar botun belleğinden ve SQLite sayaçlarından gelir.'
+              : 'Canlı veri kaynağı: botun live-data dalındaki live-data.json dosyası (son sinyal).') +
+            ' Bu sayfa her 10 saniyede bir yenilenir.';
         }
       })
       .catch(() => {

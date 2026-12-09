@@ -209,6 +209,18 @@ function escapeHtml(value) {
   }[character]));
 }
 
+// Canlı veri: çalışan botun API'si varsa oradan, yoksa yayınlanan son sinyalden.
+async function fetchLivePayload() {
+  const bridge = window.VybotBridge;
+  if (bridge && typeof bridge.loadLive === 'function') {
+    const res = await bridge.loadLive();
+    return res.data;
+  }
+  const response = await fetch(config.liveDataUrl, { cache: 'no-store' });
+  if (!response.ok) throw new Error('Live data is unavailable.');
+  return response.json();
+}
+
 function inviteForGuild(guildId) {
   const url = new URL(config.inviteUrl);
   url.searchParams.set('guild_id', guildId);
@@ -216,11 +228,9 @@ function inviteForGuild(guildId) {
 }
 
 async function loadInstalledGuildIds() {
-  if (!config.liveDataUrl) return;
+  if (!config.liveDataUrl && !window.VybotBridge) return;
   try {
-    const response = await fetch(config.liveDataUrl, { cache: 'no-store' });
-    if (!response.ok) return;
-    const data = await response.json();
+    const data = await fetchLivePayload();
     installedGuildIds = new Set(Object.keys(data.guilds || {}));
   } catch {
     installedGuildIds = new Set();
@@ -269,9 +279,7 @@ function openSettings(guildId, guildName) {
 }
 
 async function loadServerStats(guildId, guildName) {
-  const response = await fetch(config.liveDataUrl, { cache: 'no-store' });
-  if (!response.ok) throw new Error('Live server data is unavailable.');
-  const data = await response.json();
+  const data = await fetchLivePayload();
   const guild = data.guilds?.[guildId];
   if (!guild) throw new Error('This server is not available in live telemetry yet.');
   window.dispatchEvent(new CustomEvent('vybot:server-data', { detail: { guildId, guild, bot: data.bot || {}, updatedAt: data.updatedAt } }));

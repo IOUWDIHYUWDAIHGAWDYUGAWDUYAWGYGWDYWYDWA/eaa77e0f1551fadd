@@ -249,6 +249,10 @@ import { AI_TOOLS } from './data/ai-tools.js';
   }
 
   function fromLiveData() {
+    // Çalışan botun API'si varsa önce o denenir; yoksa yayınlanan son sinyal.
+    if (window.VybotBridge && typeof window.VybotBridge.loadLive === 'function') {
+      return window.VybotBridge.loadLive().then((res) => res.data);
+    }
     if (!cfg.liveDataUrl) return Promise.reject(new Error('no url'));
     const url = cfg.liveDataUrl + (cfg.liveDataUrl.includes('?') ? '&' : '?') + '_=' + Date.now();
     const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), cfg.liveDataTimeoutMs || 8000));

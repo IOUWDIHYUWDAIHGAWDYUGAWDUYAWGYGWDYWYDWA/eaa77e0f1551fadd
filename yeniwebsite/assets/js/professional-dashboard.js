@@ -802,7 +802,8 @@ function contentFor(rootEl) {
   }
 
   function loadLive(silent) {
-    if (!liveDataUrl) {
+    const hasApi = Boolean(window.VybotBridge && window.VybotBridge.apiBase && window.VybotBridge.apiBase());
+    if (!liveDataUrl && !hasApi) {
       state.loading = false;
       state.error = true;
       render();
@@ -810,13 +811,17 @@ function contentFor(rootEl) {
     }
     if (state.liveRequest) return state.liveRequest;
     const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), timeoutMs));
-    state.liveRequest = Promise.race([
-      fetch(liveDataUrl, { cache: 'no-store' }).then((r) => {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.json();
-      }),
-      timeout,
-    ])
+    const source = window.VybotBridge && window.VybotBridge.loadLive
+      ? window.VybotBridge.loadLive({ timeoutMs }).then((res) => res.data)
+      : Promise.race([
+        fetch(liveDataUrl, { cache: 'no-store' }).then((r) => {
+          if (!r.ok) throw new Error('http ' + r.status);
+          return r.json();
+        }),
+        timeout,
+      ]);
+
+    state.liveRequest = source
       .then(async (data) => {
         if (cfg.tunnelUrl && !cfg.botApiUrl) {
           try {

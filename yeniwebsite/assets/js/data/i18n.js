@@ -132,8 +132,8 @@ window.VYBOT_I18N = {
     'foot.privacy': 'Privacy',
     'foot.terms': 'Terms',
 
-    'sim.badge': 'Live Preview',
-    'sim.hint': 'Click a command above to preview VYBot in action',
+    'sim.badge': 'Example preview',
+    'sim.hint': 'Sample screens. Real, changing numbers are in the live section below.',
     'hero.p1': 'Free forever, no paywalls',
     'hero.p2': '36 slash commands included',
     'hero.p3': 'SQLite persistent data',
@@ -296,8 +296,8 @@ window.VYBOT_I18N = {
     'foot.privacy': 'Gizlilik',
     'foot.terms': 'Şartlar',
 
-    'sim.badge': 'Canlı Önizleme',
-    'sim.hint': 'Botun tepkisini görmek için yukarıdan bir komuta tıkla',
+    'sim.badge': 'Örnek önizleme',
+    'sim.hint': 'Örnek ekranlar. Gerçek ve değişen sayılar aşağıdaki canlı bölümdedir.',
     'hero.p1': 'Ücretsiz, ödeme duvarı yok',
     'hero.p2': '36 hazır slash komutu',
     'hero.p3': 'SQLite kalıcı veri',
