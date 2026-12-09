@@ -261,7 +261,7 @@ export const COMMANDS = [
     category: "arac",
     desc: { tr: "Botun canlı bellek kullanımı, gecikme ve sistem kaynaklarını gösterir.", en: "Runtime resources." },
     usage: "/sistem",
-    permission: { tr: "Herkes", en: "Everyone" },
+    permission: { tr: "Sunucuyu Yönet", en: "Manage Server" },
     options: [],
     source: "src/commands/utility/sistem.js",
   },
