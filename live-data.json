@@ -1,17 +1,17 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-09T03:32:11.384Z",
+  "updatedAt": "2026-12-09T03:33:53.349Z",
   "bot": {
     "username": "Vybot#0084",
     "avatar": "https://cdn.discordapp.com/avatars/1545157265831759903/6fa69786a7cefc30c52d87682e182a11.webp?size=128",
     "online": true,
     "uptimeSeconds": 16,
     "guildCount": 1,
-    "ping": 0,
-    "memoryMb": 119,
+    "ping": 68,
+    "memoryMb": 114,
     "node": "v22.23.5",
     "telemetry": {
-      "startedAt": "2026-12-09T03:31:55.687Z",
+      "startedAt": "2026-12-09T03:33:37.451Z",
       "uptimeSeconds": 15,
       "messages": 0,
       "commands": 0,
@@ -20,8 +20,8 @@
       "aiSuccessRate": null,
       "toolCalls": 0,
       "topTools": [],
-      "boots": 8,
-      "lastBootAt": "2026-12-09T03:31:55.688Z"
+      "boots": 9,
+      "lastBootAt": "2026-12-09T03:33:37.451Z"
     }
   },
   "history": [
@@ -49,7 +49,7 @@
     }
   ],
   "catalog": {
-    "commandCount": 37,
+    "commandCount": 36,
     "toolCount": 21,
     "commands": [
       {
@@ -79,10 +79,6 @@
       {
         "name": "davet",
         "description": "vybot'u kendi sunucunuza eklemek için davet bağlantısını verir."
-      },
-      {
-        "name": "deneme-komut",
-        "description": "Geçici kanıt komutu: site envanterinin bottan geldiğini gösterir."
       },
       {
         "name": "dogrulama-kur",
