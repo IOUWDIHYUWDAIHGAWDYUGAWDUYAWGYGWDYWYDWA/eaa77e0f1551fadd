@@ -1,24 +1,24 @@
 {
   "version": 6,
-  "updatedAt": "2026-12-09T16:48:11.984Z",
+  "updatedAt": "2026-12-09T16:53:11.984Z",
   "bot": {
     "username": "Vybot#0084",
     "avatar": "https://cdn.discordapp.com/avatars/1545157265831759903/6fa69786a7cefc30c52d87682e182a11.webp?size=128",
     "online": true,
-    "uptimeSeconds": 9301,
+    "uptimeSeconds": 9601,
     "guildCount": 1,
     "userCount": 3,
-    "ping": 47,
+    "ping": 50,
     "memoryMb": 140,
     "node": "v22.23.5",
     "telemetry": {
       "startedAt": "2026-12-09T14:13:11.068Z",
-      "uptimeSeconds": 9300,
-      "messages": 2,
+      "uptimeSeconds": 9600,
+      "messages": 3,
       "commands": 0,
-      "aiRequests": 2,
+      "aiRequests": 3,
       "aiErrors": 1,
-      "aiSuccessRate": 50,
+      "aiSuccessRate": 66.7,
       "toolCalls": 1,
       "topTools": [
         {
@@ -28,7 +28,7 @@
       ],
       "topCommands": [],
       "commandKinds": 0,
-      "lastSeenAt": "2026-12-09T05:27:58.446Z",
+      "lastSeenAt": "2026-12-09T16:51:38.360Z",
       "boots": 18,
       "lastBootAt": "2026-12-09T14:13:11.068Z"
     }
@@ -47,14 +47,14 @@
     },
     {
       "day": "2026-12-09",
-      "messages": 2,
+      "messages": 3,
       "commands": 0,
-      "aiRequests": 2,
+      "aiRequests": 3,
       "guilds": 1,
       "members": 3,
-      "dailyMessages": 2,
+      "dailyMessages": 3,
       "dailyCommands": 0,
-      "dailyAiRequests": 2
+      "dailyAiRequests": 3
     }
   ],
   "catalog": {
@@ -318,7 +318,21 @@
       "channels": 17,
       "roles": 9,
       "botOnline": true,
-      "settings": {},
+      "settings": {
+        "guild_id": "1536835757132751048",
+        "mod_log_channel": null,
+        "welcome_channel": null,
+        "welcome_message": "Sunucumuza hoş geldin {user}!",
+        "leave_channel": null,
+        "autorole_id": null,
+        "verify_role_id": null,
+        "verify_channel_id": null,
+        "anti_nuke": 1,
+        "anti_link": 1,
+        "anti_swear": 1,
+        "anti_spam": 1,
+        "level_system": 1
+      },
       "bridge": null,
       "leaderboard": [
         {
@@ -327,7 +341,7 @@
           "name": "Vynex",
           "avatar": "https://cdn.discordapp.com/avatars/918541990877089842/5560bed278015b4e41ce8aba94e85b2e.webp?size=64",
           "level": 0,
-          "xp": 0
+          "xp": 16
         }
       ]
     }
