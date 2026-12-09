@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-09T04:51:04.892Z",
+  "liveCounts": {
+    "guildCount": 1,
+    "userCount": 3,
+    "ping": 82,
+    "source": "live-data.json"
+  },
+  "fastPath": [
+    {
+      "label": "selamlaşma",
+      "text": "selam",
+      "model": "yok (yerel veri)",
+      "ok": true,
+      "bestMs": 0.01,
+      "medianMs": 0.03,
+      "answer": "Merhaba Vynex! Ben VYBot, vybots sunucusunun asistanı. Ne yapmamı iste"
+    },
+    {
+      "label": "istatistik (üye)",
+      "text": "sunucuda kaç üye var",
+      "model": "yok (yerel veri)",
+      "ok": true,
+      "bestMs": 0.01,
+      "medianMs": 0.02,
+      "answer": "vybots sunucusunda şu an **3** üye var Bunlardan 1 tanesi bot. Vynex."
+    },
+    {
+      "label": "istatistik (kanal)",
+      "text": "kaç kanal var",
+      "model": "yok (yerel veri)",
+      "ok": true,
+      "bestMs": 0.01,
+      "medianMs": 0.01,
+      "answer": "Sunucuda **2** metin ve **1** ses kanalı var (toplam 3). Listeyi görme"
+    },
+    {
+      "label": "yardım",
+      "text": "yardım",
+      "model": "yok (yerel veri)",
+      "ok": true,
+      "bestMs": 0.01,
+      "medianMs": 0.01,
+      "answer": "Vynex, 5 slash komutum var. Hepsini görmek için `/yardim` yaz ya da `/"
+    }
+  ],
+  "modelPath": [
+    {
+      "label": "basit sohbet",
+      "text": "Bugün nasılsın? Kısaca sohbet edelim.",
+      "beforeFullMs": 377.96,
+      "beforeMedianMs": 401.07,
+      "afterFirstTextMs": 83,
+      "afterFirstTextMedianMs": 102,
+      "afterFirstTextMaxMs": 130,
+      "afterFullMs": 110,
+      "samples": [
+        83,
+        102,
+        130
+      ],
+      "modes": [
+        "stream",
+        "stream",
+        "stream"
+      ],
+      "slowSamples": 0
+    },
+    {
+      "label": "muhakeme",
+      "text": "Neden bir topluluk sunucusunda kurallar önemlidir?",
+      "beforeFullMs": 619.08,
+      "beforeMedianMs": 619.08,
+      "afterFirstTextMs": 559,
+      "afterFirstTextMedianMs": 559,
+      "afterFirstTextMaxMs": 559,
+      "afterFullMs": 852,
+      "samples": [
+        559
+      ],
+      "modes": [
+        "stream"
+      ],
+      "slowSamples": 0
+    }
+  ],
+  "previousModelFirstTextMs": [
+    164,
+    319
+  ]
+}

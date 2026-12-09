@@ -9,8 +9,10 @@
     "deploy": "node src/deploy-commands.js",
     "inventory": "node scripts/build-site-inventory.js",
     "inventory:check": "node scripts/build-site-inventory.js --check",
-    "check": "node --check src/index.js && node --check src/database/db.js && node --check src/utils/groqManager.js && node --check src/utils/dmManager.js && node --check src/utils/telemetry.js && node --check src/utils/liveDataSync.js && node --check src/api.js && node --check src/events/message/messageCreate.js",
+    "check": "node --check src/index.js && node --check src/database/db.js && node --check src/utils/groqManager.js && node --check src/utils/dmManager.js && node --check src/utils/telemetry.js && node --check src/utils/liveDataSync.js && node --check src/utils/fastReply.js && node --check src/utils/streamReply.js && node --check src/api.js && node --check src/events/message/messageCreate.js && node --test tests/stream-reply.test.js tests/fast-reply.test.js",
     "test": "node -e \"require('./src/database/db.js'); console.log('Database OK');\"",
+    "test:unit": "node --test tests/stream-reply.test.js tests/fast-reply.test.js",
+    "bench:latency": "node scripts/bench-latency.js",
     "decrypt": "node decrypt.js",
     "encrypt": "node encrypt.js"
   },
