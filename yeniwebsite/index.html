@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/main.css?v=2.0.0">
-  <link rel="stylesheet" href="assets/css/landing.css?v=3.0.0">
+  <link rel="stylesheet" href="assets/css/landing.css?v=3.1.0">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -152,6 +152,18 @@
             <strong data-live="ai">—</strong>
             <small data-i18n="live.ai.desc">Model replies delivered in chat</small>
           </article>
+        </div>
+
+        <div class="v3-usage">
+          <div class="v3-usage-col">
+            <h3 data-i18n="live.usage.commands">Most used commands</h3>
+            <ol class="v3-usage-list" data-live="topCommands"><li class="v3-usage-empty">—</li></ol>
+          </div>
+          <div class="v3-usage-col">
+            <h3 data-i18n="live.usage.tools">AI tools the bot called</h3>
+            <ol class="v3-usage-list" data-live="topTools"><li class="v3-usage-empty">—</li></ol>
+          </div>
+          <p class="v3-usage-meta" data-live="usageMeta"></p>
         </div>
 
         <p class="v3-live-foot">
@@ -325,7 +337,7 @@
   <script src="assets/js/data/i18n.js"></script>
   <script type="module" src="assets/js/ui.js?v=2.0.0"></script>
   <script src="assets/js/landing-simulator.js?v=3.0.0"></script>
-  <script src="assets/js/live-stats.js?v=3.1.0" defer></script>
+  <script src="assets/js/live-stats.js?v=3.2.0" defer></script>
   <script type="module" src="assets/js/bot-catalog.js?v=3.2.0"></script>
   <script type="module">
     document.addEventListener('contextmenu', (e) => e.preventDefault());

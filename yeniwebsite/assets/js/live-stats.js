@@ -36,7 +36,14 @@
     boots: $('boots'),
     updated: $('updated'),
     note: $('note'),
+    topCommands: $('topCommands'),
+    topTools: $('topTools'),
+    usageMeta: $('usageMeta'),
   };
+
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
 
   function tr(n) {
     return Number(n).toLocaleString('tr-TR');
@@ -70,6 +77,18 @@
     return L(`${m} dk`, `${m} min`);
   }
 
+  // Kullanım listesi: yalnızca botun saydığı gerçek adlar gösterilir.
+  function renderUsageList(el, items, prefix, emptyText) {
+    if (!el) return;
+    if (!Array.isArray(items) || !items.length) {
+      el.innerHTML = '<li class="v3-usage-empty">' + esc(emptyText) + '</li>';
+      return;
+    }
+    el.innerHTML = items.map((it) =>
+      '<li><code>' + esc(prefix + it.name) + '</code><span>' + Number(it.count).toLocaleString('tr-TR') + '</span></li>'
+    ).join('');
+  }
+
   function bootsText(boots) {
     if (!Number.isFinite(boots) || boots < 1) return '';
     return L(`${boots} kez yeniden başladı · sayaçlar korundu`,
@@ -94,6 +113,27 @@
     if (Number.isFinite(telemetry.commands)) setText(state.commands, tr(telemetry.commands));
     if (Number.isFinite(telemetry.aiRequests)) setText(state.ai, tr(telemetry.aiRequests));
 
+    const topCommands = Array.isArray(telemetry.topCommands) ? telemetry.topCommands : [];
+    const topTools = Array.isArray(telemetry.topTools) ? telemetry.topTools : [];
+    const lastSeen = telemetry.lastSeenAt ? Date.parse(telemetry.lastSeenAt) : NaN;
+
+    renderUsageList(state.topCommands, topCommands, '/', L(
+      'Henüz komut çalışmadı. İlk gerçek komuttan sonra burada görünür.',
+      'No command has run yet. It appears here after the first real command.'
+    ));
+    renderUsageList(state.topTools, topTools, '', L(
+      'Henüz AI aracı çağrılmadı.',
+      'No AI tool has been called yet.'
+    ));
+    setText(state.usageMeta, Number.isFinite(lastSeen)
+      ? L(
+        (Number(telemetry.commandKinds) || topCommands.length) + ' komut türü · ' +
+          (Number(telemetry.toolCalls) || 0) + ' AI araç çağrısı · son kullanım ' + agoText(Date.now() - lastSeen),
+        (Number(telemetry.commandKinds) || topCommands.length) + ' command types · ' +
+          (Number(telemetry.toolCalls) || 0) + ' AI tool calls · last use ' + agoText(Date.now() - lastSeen)
+      )
+      : L('Henüz kayıtlı kullanım yok.', 'No recorded use yet.'));
+
     const up = humanUptime(telemetry.uptimeSeconds ?? bot.uptimeSeconds);
     setText(state.uptime, up ? L(`Çalışma süresi ${up}`, `Uptime ${up}`) : L('Çalışma süresi —', 'Uptime —'));
     setText(state.ping, Number.isFinite(bot.ping) && bot.ping > 0
@@ -110,6 +150,9 @@
       setText(state.uptime, L('Çalışma süresi —', 'Uptime —'));
       setText(state.ping, L('Gecikme —', 'Latency —'));
       setText(state.boots, '');
+      renderUsageList(state.topCommands, [], '/', L('Veri güncel olmadığı için gizlendi.', 'Hidden because the data is not current.'));
+      renderUsageList(state.topTools, [], '', L('Veri güncel olmadığı için gizlendi.', 'Hidden because the data is not current.'));
+      setText(state.usageMeta, '');
       setTone('stale');
       setText(state.dot, L('Veri güncel değil', 'Data is not current'));
       setText(
@@ -137,6 +180,9 @@
     setText(state.uptime, L('Çalışma süresi —', 'Uptime —'));
     setText(state.ping, L('Gecikme —', 'Latency —'));
     setText(state.boots, '');
+    renderUsageList(state.topCommands, [], '/', L('Veri yok.', 'No data.'));
+    renderUsageList(state.topTools, [], '', L('Veri yok.', 'No data.'));
+    setText(state.usageMeta, '');
     setText(state.updated, L('Son sinyal yok', 'No signal yet'));
     setTone('offline');
     setText(state.dot, L('Bağlantı yok', 'No connection'));
