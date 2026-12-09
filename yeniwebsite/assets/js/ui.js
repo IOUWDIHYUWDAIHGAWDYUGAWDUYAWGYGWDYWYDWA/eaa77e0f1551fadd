@@ -80,22 +80,22 @@
   const countEls = document.querySelectorAll('[data-cmd-count]');
   const catEls = document.querySelectorAll('[data-cat-count]');
   const shieldEls = document.querySelectorAll('[data-shield-count]');
-  if (countEls.length || catEls.length) {
+  if (countEls.length || catEls.length || shieldEls.length) {
     import('./data/commands.js')
       .then((mod) => {
         const commands = mod.COMMANDS || [];
+        const meta = mod.INVENTORY_META || {};
         countEls.forEach((el) => (el.textContent = String(commands.length)));
         const categories = new Set(commands.map((c) => c.category).filter(Boolean));
         catEls.forEach((el) => (el.textContent = String(categories.size)));
+        // Güvenlik kalkanı sayısı da botun /guvenlik alt komutlarından gelir.
+        shieldEls.forEach((el) => (el.textContent = String(meta.securityGuardCount ?? '—')));
       })
       .catch(() => {
         countEls.forEach((el) => el.closest('.trust-stat')?.remove());
         catEls.forEach((el) => el.closest('.trust-stat')?.remove());
       });
   }
-  /* Gerçek güvenlik kalkanı sayısı — src/commands/security/guvenlik.js:
-   * anti-nuke, anti-link, anti-swear (anti-küfür), anti-spam → 4 */
-  if (shieldEls.length) shieldEls.forEach((el) => (el.textContent = '4'));
 
   /* ---------- Footer yılı ---------- */
   document.querySelectorAll('[data-year]').forEach((el) => {

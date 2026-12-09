@@ -56,6 +56,11 @@ jobs:
             npm run decrypt
             npm run check
           fi
+      # Site envanteri (komutlar + AI araçları) botun kendi kaydından derlenir.
+      # Burada kaynakla karşılaştırılır: site dosyası elle değiştirilmişse veya
+      # bot yeni komut kazanıp `npm run inventory` atlanmışsa iş akışı kırılır.
+      - name: Site envanteri bot kayıt defteriyle aynı mı
+        run: npm run inventory:check
       - name: 34 slash komutunu kaydet
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}

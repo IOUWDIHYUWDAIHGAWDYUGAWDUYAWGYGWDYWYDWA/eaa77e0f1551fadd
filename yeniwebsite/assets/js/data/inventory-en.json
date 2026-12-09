@@ -1,0 +1,113 @@
+{
+  "commands": {
+    "yardim": {
+      "desc": "Interactive image command guide."
+    },
+    "menu": {
+      "desc": "Visual server settings panel."
+    },
+    "ping": {
+      "desc": "Live latency card."
+    },
+    "botbilgi": {
+      "desc": "Bot statistics."
+    },
+    "sistem": {
+      "desc": "Runtime resources."
+    },
+    "davet": {
+      "desc": "Bot invite panel."
+    },
+    "sunucu": {
+      "desc": "Server information card."
+    },
+    "profil": {
+      "desc": "Combined member profile."
+    },
+    "yonetim": {
+      "desc": "Server overview and management panel."
+    },
+    "rank": {
+      "desc": "Level and XP card."
+    },
+    "liderlik": {
+      "desc": "XP leaderboard."
+    },
+    "seviye-odul": {
+      "desc": "Level reward roles."
+    },
+    "bakiye": {
+      "desc": "Wallet and bank card."
+    },
+    "gunluk": {
+      "desc": "Daily coin reward."
+    },
+    "calis": {
+      "desc": "Work for coins."
+    },
+    "kumar": {
+      "desc": "Slots or coin flip."
+    },
+    "zenginler": {
+      "desc": "Economy leaderboard."
+    },
+    "yazi-tura": {
+      "desc": "Flip a coin to win coins."
+    },
+    "ban": {
+      "desc": "Bans a member with a visual log."
+    },
+    "kick": {
+      "desc": "Kicks a member."
+    },
+    "timeout": {
+      "desc": "Times out a member."
+    },
+    "untimeout": {
+      "desc": "Removes a timeout."
+    },
+    "temizle": {
+      "desc": "Bulk deletes messages."
+    },
+    "uyar": {
+      "desc": "Adds a warning."
+    },
+    "sicil": {
+      "desc": "Visual member record."
+    },
+    "guvenlik": {
+      "desc": "Anti-nuke, link, swear and spam."
+    },
+    "otorol": {
+      "desc": "Join role."
+    },
+    "modlog": {
+      "desc": "Visual audit channel."
+    },
+    "dogrulama-kur": {
+      "desc": "Image verification panel."
+    },
+    "ticket-kur": {
+      "desc": "Private support channel panel."
+    },
+    "rol-panel": {
+      "desc": "Visual button role panel."
+    },
+    "cekilis": {
+      "desc": "Image button giveaway."
+    },
+    "cal": {
+      "desc": "Opens the music center."
+    },
+    "gec": {
+      "desc": "Skips the current track."
+    },
+    "durdur": {
+      "desc": "Stops playback."
+    },
+    "kuyruk": {
+      "desc": "Visual music queue."
+    }
+  },
+  "aiTools": {}
+}

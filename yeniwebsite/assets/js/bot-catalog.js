@@ -1,14 +1,22 @@
 /**
  * VYBot — Bot kataloğu + telemetri geçmişi
  * ---------------------------------------------------------------------------
- * Kaynak: botun canlı veri paketi (version 5+)
- *   catalog.commands  : botun belleğine yüklediği slash komutları (ad + açıklama)
- *   catalog.aiTools   : AI'nın gerçekten çağırabildiği araçlar
- *   history[]         : son 14 günün günlük sayaçları
+ * İki ayrı gerçek kaynak var:
  *
- * Kural: hiçbir liste veya sayı elle yazılmaz. Veri yoksa boş durum gösterilir,
- * sinyal 15 dakikadan eskiyse sayılar gizlenir ve "veri güncel değil" denir.
+ *  1) Katalog (komutlar + AI araçları): botun KENDİ kayıt defterinden DERLEME
+ *     SIRASINDA üretilir (scripts/build-site-inventory.js → data/commands.js,
+ *     data/ai-tools.js). Bot yeni bir komut kazanınca `npm run inventory` iki
+ *     dosyayı da tazeler. Sitede elle tutulan liste yoktur. CI'da
+ *     `npm run inventory:check` bu dosyaların bot kaydıyla aynı olduğunu
+ *     doğrular; fark varsa iş akışı kırmızı olur.
+ *
+ *  2) Geçmiş (history): yalnızca ÇALIŞAN botun SQLite'a yazdığı günlük
+ *     satırlardan gelir (live-data.json). Sinyal 15 dakikadan eskiyse grafik
+ *     gizlenir; eski ölçüm güncelmiş gibi gösterilmez.
  */
+import { COMMANDS, INVENTORY_META } from './data/commands.js';
+import { AI_TOOLS } from './data/ai-tools.js';
+
 (() => {
   'use strict';
 
@@ -59,19 +67,24 @@
     return L(Math.round(mins / 1440) + ' gün önce', Math.round(mins / 1440) + ' d ago');
   }
 
-  function renderList(ul, items, prefix) {
+  function renderList(ul, items, prefix, kind) {
     if (!ul) return 0;
     if (!Array.isArray(items) || !items.length) {
-      ul.innerHTML = '<li class="v3-empty">' + esc(prefix === '/'
-        ? L('Bot henüz komut bildirmedi.', 'The bot has not reported commands yet.')
-        : L('Bot henüz araç bildirmedi.', 'The bot has not reported tools yet.')) + '</li>';
+      ul.innerHTML = '<li class="v3-empty">' + esc(kind === 'command'
+        ? L('Bot kaydında komut yok.', 'The bot registry has no commands.')
+        : L('Bot kaydında AI aracı yok.', 'The bot registry has no AI tools.')) + '</li>';
       return 0;
     }
     const shown = items.slice(0, MAX_ITEMS);
-    ul.innerHTML = shown.map((it) => (
-      '<li><code>' + esc(prefix + it.name) + '</code>' +
-      (it.description ? '<span>' + esc(it.description) + '</span>' : '') + '</li>'
-    )).join('') + (items.length > shown.length
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'tr';
+    ul.innerHTML = shown.map((it) => {
+      const desc = (it.desc && (it.desc[lang] || it.desc.tr)) || '';
+      const meta = kind === 'command'
+        ? ' title="' + esc(it.usage || '') + '"'
+        : '';
+      return '<li' + meta + '><code>' + esc(prefix + it.name) + '</code>' +
+        (desc ? '<span>' + esc(desc) + '</span>' : '') + '</li>';
+    }).join('') + (items.length > shown.length
       ? '<li class="v3-more">+' + (items.length - shown.length) + '</li>' : '');
     return items.length;
   }
@@ -83,35 +96,52 @@
   }
 
   function renderCatalog(data, age) {
-    const catalog = (data && data.catalog) || {};
-    const commands = Array.isArray(catalog.commands) ? catalog.commands : [];
-    const tools = Array.isArray(catalog.aiTools) ? catalog.aiTools : [];
     const stale = !Number.isFinite(age) || age > STALE_MS;
+    // Çalışan botun bildirdiği sayılar (varsa) — derleme kaydıyla karşılaştırma.
+    const reported = (data && data.catalog) || {};
+    const reportedCommands = Number.isFinite(reported.commandCount) ? reported.commandCount : null;
+    const reportedTools = Number.isFinite(reported.toolCount) ? reported.toolCount : null;
 
-    renderList(cmdList, commands, '/');
-    renderList(toolList, tools, '');
-    setText(cmdCount, commands.length ? commands.length.toLocaleString('tr-TR') : '—');
-    setText(toolCount, tools.length ? tools.length.toLocaleString('tr-TR') : '—');
+    renderList(cmdList, COMMANDS, '/', 'command');
+    renderList(toolList, AI_TOOLS, '', 'tool');
+    setText(cmdCount, Number(INVENTORY_META.commandCount).toLocaleString('tr-TR'));
+    setText(toolCount, Number(INVENTORY_META.aiToolCount).toLocaleString('tr-TR'));
 
-    if (!commands.length && !tools.length) {
-      setTone(catState, 'stale', L('Katalog yok', 'No catalogue'));
-      setText(catNote, L('Bot bu pakette katalog bildirmedi; liste uydurulmadı.',
-        'The bot reported no catalogue in this payload; the list was not invented.'));
+    const drift = (reportedCommands !== null && reportedCommands !== INVENTORY_META.commandCount)
+      || (reportedTools !== null && reportedTools !== INVENTORY_META.aiToolCount);
+
+    if (drift) {
+      // Bu bir hata sinyali: çalışan bot ile derlenmiş envanter ayrışmış.
+      setTone(catState, 'stale', L('Katalog ayrıştı', 'Catalogue out of sync'));
+      setText(catNote, L(
+        `Çalışan bot ${reportedCommands ?? '—'} komut ve ${reportedTools ?? '—'} AI aracı bildiriyor; ` +
+        `sitedeki derleme ${INVENTORY_META.commandCount} komut ve ${INVENTORY_META.aiToolCount} araç içeriyor. ` +
+        'Yeni sürüm yayınlanınca iki taraf eşitlenir; sayı uydurulmaz.',
+        `The running bot reports ${reportedCommands ?? '—'} commands and ${reportedTools ?? '—'} AI tools; ` +
+        `the site build has ${INVENTORY_META.commandCount} commands and ${INVENTORY_META.aiToolCount} tools. ` +
+        'They match again after the next release; no number is invented.'
+      ));
       return;
     }
+
     if (stale) {
       setTone(catState, 'stale', L('Son bilinen katalog', 'Last known catalogue'));
       setText(catNote, L(
-        'Son sinyal ' + agoText(age) + '. Katalog botun son bildirdiği hâli; yeni sürüm yayınlanınca güncellenir.',
-        'Last signal ' + agoText(age) + '. This is the catalogue the bot reported last; it updates with a new release.'
+        `Son sinyal ${agoText(age)}. Liste botun kaynak kaydından derlendiği için geçerlidir; ` +
+        'canlı sayaçlar güncel sinyal gelene kadar gösterilmez.',
+        `Last signal ${agoText(age)}. The list is valid because it is built from the bot source registry; ` +
+        'live counters stay hidden until a new signal arrives.'
       ));
-    } else {
-      setTone(catState, 'live', L('Canlı katalog', 'Live catalogue'));
-      setText(catNote, L(
-        'Liste botun kendi komut kaydından ve AI araç tablosundan gelir; sitede elle tutulmaz.',
-        'The list comes from the bot\'s own command registry and AI tool table; it is not kept by hand on the site.'
-      ));
+      return;
     }
+
+    setTone(catState, 'live', L('Bot kaydından derlendi', 'Built from the bot registry'));
+    setText(catNote, L(
+      'Bu liste elle yazılmaz: botun kendi komut kaydı ve AI araç tablosundan derlenir. ' +
+      'Bot yeni bir komut kazandığında site derlemesi de onu alır; günlük denetim farkı yakalar.',
+      'This list is not written by hand: it is built from the bot\'s own command registry and AI tool table. ' +
+      'When the bot gains a command, the site build gains it too; a daily check catches any drift.'
+    ));
   }
 
   function dayLabel(day) {
@@ -212,18 +242,10 @@
       );
     }
     setTone(histState, 'live', L('Canlı geçmiş', 'Live history'));
-    if (totalCommands === 0 && totalAi === 0) {
-      // Sıfır çubuk “bozuk” görünmesin: kaydın ne zaman başladığını açıkça yaz.
-      setText(histNote, L(
-        'Sayım ' + fullDay(points[0].day) + ' tarihinde başladı. Botun ilk komutu ve ilk AI yanıtından sonra çubuklar burada büyür; geçmiş uydurulmaz.',
-        'Counting started on ' + fullDay(points[0].day) + '. The bars grow here after the bot\'s first command and first AI answer; the history is not invented.'
-      ));
-    } else {
-      setText(histNote, L(
-        'Çubuklar günlük farklardır: botun o gün eklediği komut ve AI yanıtı sayısı. Veriler botun SQLite telemetri tablosundan gelir.',
-        'The bars are daily deltas: the commands and AI answers the bot added that day. The data comes from the bot\'s SQLite telemetry table.'
-      ));
-    }
+    setText(histNote, L(
+      'Çubuklar günlük farklardır: botun o gün eklediği komut ve AI yanıtı sayısı. Veriler botun SQLite telemetri tablosundan gelir.',
+      'The bars are daily deltas: the commands and AI answers the bot added that day. The data comes from the bot\'s SQLite telemetry table.'
+    ));
   }
 
   function fromLiveData() {
@@ -251,6 +273,7 @@
       renderCatalog(data, age);
       renderHistory(data, age);
     } catch (e) {
+      // Canlı sinyal yok: katalog yine de kaynaktan gelir, geçmiş gizlenir.
       renderCatalog({}, NaN);
       renderHistory({}, NaN);
     } finally {

@@ -7,6 +7,8 @@
     "start": "node runner.js",
     "start:direct": "node src/index.js",
     "deploy": "node src/deploy-commands.js",
+    "inventory": "node scripts/build-site-inventory.js",
+    "inventory:check": "node scripts/build-site-inventory.js --check",
     "check": "node --check src/index.js && node --check src/database/db.js && node --check src/utils/groqManager.js && node --check src/utils/dmManager.js && node --check src/utils/telemetry.js && node --check src/utils/liveDataSync.js && node --check src/api.js && node --check src/events/message/messageCreate.js",
     "test": "node -e \"require('./src/database/db.js'); console.log('Database OK');\"",
     "decrypt": "node decrypt.js",
