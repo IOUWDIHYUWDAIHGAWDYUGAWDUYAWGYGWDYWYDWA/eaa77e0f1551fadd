@@ -53,9 +53,9 @@ function initCommands(){
  document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!e.target.isContentEditable){e.preventDefault();search.focus();}});render();
 }
 export function assessStatus(data, now=Date.now()){
- const date=Date.parse(data?.updatedAt),age=now-date,max=cfg.statusMaxAgeMs||300000;
+ const date=Date.parse(data?.updatedAt),age=now-date,max=cfg.statusMaxAgeMs||900000;
  if(!Number.isFinite(date)||age < -60000)return {state:'unknown',title:'Zaman damgası doğrulanamadı',detail:'Kaynak geçerli bir güncelleme zamanı sağlamıyor.'};
- if(age>max)return {state:'stale',title:'Durum verisi güncel değil',detail:'Son sinyal 5 dakikadan eski. Botun şu anki durumu bilinmiyor.'};
+ if(age>max)return {state:'stale',title:'Durum verisi güncel değil',detail:'Son sinyal 15 dakikadan eski. Botun şu anki durumu bilinmiyor.'};
  if(data?.bot?.online===true)return {state:'online',title:'Bot çevrimiçi bildiriliyor',detail:'Güncel veri kaynağında açık bir çevrimiçi sinyali var.'};
  if(data?.bot?.online===false)return {state:'offline',title:'Bot çevrimdışı bildiriliyor',detail:'Güncel veri kaynağı botu çevrimdışı olarak bildiriyor.'};
  return {state:'unknown',title:'Bot durumu doğrulanamadı',detail:'Kaynakta açık bir çevrimiçi / çevrimdışı sinyali yok.'};
@@ -68,7 +68,9 @@ async function initStatus(){
   const [status,health]=await Promise.allSettled([feed(),api('health')]);
   let result;
   if(status.status==='fulfilled'){result=assessStatus(status.value);$('#status-time').textContent=status.value.updatedAt?'Kaynak zamanı: '+new Date(status.value.updatedAt).toLocaleString('tr-TR'):'Kaynak zamanı yayımlanmadı.';}else{result={state:'unknown',title:'Canlı durum verisi yok',detail:'Veri kaynağı bağlı değil veya şu anda yanıt vermiyor. Bu, botun kesin olarak çevrimdışı olduğu anlamına gelmez.'};$('#status-time').textContent='Son kontrol: '+new Date().toLocaleString('tr-TR');}
-  $('#status-title').textContent=result.title;$('#status-desc').textContent=result.detail;$('#bot-detail').textContent=result.detail;
+  const boots=Number(status.status==='fulfilled'&&status.value?.bot?.telemetry?.boots)||0;
+  const bootLine=boots?` Bot ${boots} kez yeniden başladı; sayaçlar her açılışta SQLite'tan geri yüklendi.`:'';
+  $('#status-title').textContent=result.title;$('#status-desc').textContent=result.detail;$('#bot-detail').textContent=result.detail+bootLine;
   $('#bot-state').textContent={online:'Çevrimiçi',offline:'Çevrimdışı',stale:'Eski veri',unknown:'Bilinmiyor'}[result.state];$('#bot-state').className='status-label '+(result.state==='online'?'good':result.state==='unknown'?'':'warn');
   const ready=health.status==='fulfilled'&&health.value.botConfigured&&health.value.oauthConfigured;
   $('#api-state').textContent=ready?'Yapılandırılmış':'Bağlı değil';$('#api-state').className='status-label';$('#api-detail').textContent=ready?'Yapılandırma mevcut. Gerçek işlemler ayrıca doğrulanmalıdır.':'Gerçek yönetim için OAuth ve bot API’si yapılandırılmalı.';

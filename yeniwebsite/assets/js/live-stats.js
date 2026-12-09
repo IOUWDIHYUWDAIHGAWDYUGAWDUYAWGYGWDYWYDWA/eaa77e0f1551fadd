@@ -3,7 +3,10 @@
  * ---------------------------------------------------------------------------
  * Sayılar UYDURULMAZ. Bottan gelen live-data.json okunur:
  *   { updatedAt, bot: { guildCount, ping, telemetry: { commands, aiRequests,
- *     messages, uptimeSeconds, topTools } }, guilds: { ... memberCount } }
+ *     messages, uptimeSeconds, boots, lastBootAt, topTools } }, guilds: { ... } }
+ *
+ * Sayaçlar SQLite'ta tutulduğu için bot yeniden başlasa da sıfırlanmaz;
+ * "boots" alanı bu kalıcılığın sitedeki kanıtıdır.
  *
  * Veri yoksa veya 15 dakikadan eskiyse sayı gösterilmez; açık bir durum yazılır.
  * 30 saniyede bir sessiz yenileme yapar, sekme gizliyken istek atmaz.
@@ -19,6 +22,9 @@
   const REFRESH_MS = 30000;
   const $ = (name) => band.querySelector(`[data-live="${name}"]`);
 
+  // Sayfa dili <html lang> ile belirlenir (i18n.js günceller).
+  const L = (tr, en) => (document.documentElement.lang === 'en' ? en : tr);
+
   const state = {
     dot: $('state'),
     guilds: $('guilds'),
@@ -27,6 +33,7 @@
     ai: $('ai'),
     uptime: $('uptime'),
     ping: $('ping'),
+    boots: $('boots'),
     updated: $('updated'),
     note: $('note'),
   };
@@ -46,10 +53,10 @@
 
   function agoText(ms) {
     const mins = Math.max(0, Math.round(ms / 60000));
-    if (mins < 1) return 'az önce';
-    if (mins < 60) return `${mins} dk önce`;
-    if (mins < 1440) return `${Math.round(mins / 60)} sa önce`;
-    return `${Math.round(mins / 1440)} gün önce`;
+    if (mins < 1) return L('az önce', 'moments ago');
+    if (mins < 60) return L(`${mins} dk önce`, `${mins} min ago`);
+    if (mins < 1440) return L(`${Math.round(mins / 60)} sa önce`, `${Math.round(mins / 60)} h ago`);
+    return L(`${Math.round(mins / 1440)} gün önce`, `${Math.round(mins / 1440)} d ago`);
   }
 
   function humanUptime(sec) {
@@ -57,10 +64,16 @@
     const d = Math.floor(sec / 86400);
     const h = Math.floor((sec % 86400) / 3600);
     const m = Math.floor((sec % 3600) / 60);
-    if (d > 0) return `${d} gün ${h} sa`;
-    if (h > 0) return `${h} sa ${m} dk`;
-    if (m < 1) return '<1 dk';
-    return `${m} dk`;
+    if (d > 0) return L(`${d} gün ${h} sa`, `${d} d ${h} h`);
+    if (h > 0) return L(`${h} sa ${m} dk`, `${h} h ${m} min`);
+    if (m < 1) return L('<1 dk', '<1 min');
+    return L(`${m} dk`, `${m} min`);
+  }
+
+  function bootsText(boots) {
+    if (!Number.isFinite(boots) || boots < 1) return '';
+    return L(`${boots} kez yeniden başladı · sayaçlar korundu`,
+      `${boots} restarts · counters kept`);
   }
 
   function render(payload) {
@@ -82,38 +95,51 @@
     if (Number.isFinite(telemetry.aiRequests)) setText(state.ai, tr(telemetry.aiRequests));
 
     const up = humanUptime(telemetry.uptimeSeconds ?? bot.uptimeSeconds);
-    setText(state.uptime, up ? `Çalışma süresi ${up}` : 'Çalışma süresi —');
-    setText(state.ping, Number.isFinite(bot.ping) && bot.ping > 0 ? `Gecikme ${Math.round(bot.ping)} ms` : 'Gecikme —');
-    setText(state.updated, Number.isFinite(updatedAt) ? `Son sinyal ${agoText(age)}` : 'Son sinyal yok');
+    setText(state.uptime, up ? L(`Çalışma süresi ${up}`, `Uptime ${up}`) : L('Çalışma süresi —', 'Uptime —'));
+    setText(state.ping, Number.isFinite(bot.ping) && bot.ping > 0
+      ? L(`Gecikme ${Math.round(bot.ping)} ms`, `Latency ${Math.round(bot.ping)} ms`)
+      : L('Gecikme —', 'Latency —'));
+    setText(state.boots, bootsText(telemetry.boots));
+    setText(state.updated, Number.isFinite(updatedAt)
+      ? L(`Son sinyal ${agoText(age)}`, `Last signal ${agoText(age)}`)
+      : L('Son sinyal yok', 'No signal yet'));
 
     if (age > STALE_MS) {
       // Bayat sayıyı “güncel” gibi göstermemek için rakamlar gizlenir.
       ['guilds', 'members', 'commands', 'ai'].forEach((k) => setText(state[k], '—'));
-      setText(state.uptime, 'Çalışma süresi —');
-      setText(state.ping, 'Gecikme —');
+      setText(state.uptime, L('Çalışma süresi —', 'Uptime —'));
+      setText(state.ping, L('Gecikme —', 'Latency —'));
+      setText(state.boots, '');
       setTone('stale');
-      setText(state.dot, 'Veri güncel değil');
+      setText(state.dot, L('Veri güncel değil', 'Data is not current'));
       setText(
         state.note,
-        `Son sinyal ${agoText(age)}. Bot yeni bir sinyal yayınlayana kadar sayı göstermiyoruz; eski rakamları güncelmiş gibi sunmuyoruz.`
+        L(
+          `Son sinyal ${agoText(age)}. Bot yeni bir sinyal yayınlayana kadar sayı göstermiyoruz; eski rakamları güncelmiş gibi sunmuyoruz.`,
+          `Last signal ${agoText(age)}. We show no numbers until the bot publishes a new signal; we do not present old figures as current.`
+        )
       );
     } else {
       setTone('live');
-      setText(state.dot, 'Canlı bağlantı');
+      setText(state.dot, L('Canlı bağlantı', 'Live connection'));
       setText(
         state.note,
-        'Bu sayılar botun kendi sayaçlarından gelir: komut, AI yanıtı ve mesaj toplamları yeniden başlatmaya kadar birikir.'
+        L(
+          'Bu sayılar botun kendi sayaçlarından gelir. Sayaçlar SQLite\'ta saklanır: bot yeniden başladığında da toplamlar korunur.',
+          'These numbers come from the bot\'s own counters. The counters live in SQLite, so the totals are kept when the bot restarts.'
+        )
       );
     }
   }
 
   function clear(message) {
     ['guilds', 'members', 'commands', 'ai'].forEach((k) => setText(state[k], '—'));
-    setText(state.uptime, 'Çalışma süresi —');
-    setText(state.ping, 'Gecikme —');
-    setText(state.updated, 'Son sinyal yok');
+    setText(state.uptime, L('Çalışma süresi —', 'Uptime —'));
+    setText(state.ping, L('Gecikme —', 'Latency —'));
+    setText(state.boots, '');
+    setText(state.updated, L('Son sinyal yok', 'No signal yet'));
     setTone('offline');
-    setText(state.dot, 'Bağlantı yok');
+    setText(state.dot, L('Bağlantı yok', 'No connection'));
     setText(state.note, message);
   }
 
@@ -139,11 +165,19 @@
     try {
       render(await fromLiveData());
     } catch (e) {
-      clear('Bot sinyali okunamadı. Tahmini sayı göstermek yerine hiç sayı gösterilmiyor.');
+      clear(L(
+        'Bot sinyali okunamadı. Tahmini sayı göstermek yerine hiç sayı gösterilmiyor.',
+        'The bot signal could not be read. We show no numbers instead of an estimate.'
+      ));
     } finally {
       busy = false;
     }
   }
+
+  // Dil düğmesine basılınca metinleri yeni dilde yeniden yaz.
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('#lang-toggle')) setTimeout(run, 60);
+  });
 
   run();
   setInterval(() => {

@@ -22,6 +22,10 @@ window.VYBOT_CONFIG = {
   // Canlı veri çekme zaman aşımı (ms)
   liveDataTimeoutMs: 8000,
 
+  // Sinyal bu süreden eskiyse site sayı göstermez (15 dakika).
+  // Bot 5 dakikada bir senkron attığı için tek bir kaçırılan senkron sayfayı bozmaz.
+  statusMaxAgeMs: 900000,
+
   // Canonical site adresi (SEO/sitemap için — deploy adresine göre güncelleyin)
   siteUrl: 'https://iouwdihyuwdaihgawdyugawduyawgygwdywydwa.github.io/eaa77e0f1551fadd/',
 
