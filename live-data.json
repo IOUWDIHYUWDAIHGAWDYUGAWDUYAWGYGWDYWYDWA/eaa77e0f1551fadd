@@ -1,11 +1,11 @@
 {
   "version": 6,
-  "updatedAt": "2026-12-09T05:27:14.129Z",
+  "updatedAt": "2026-12-09T05:32:14.131Z",
   "bot": {
     "username": "Vybot#0084",
     "avatar": "https://cdn.discordapp.com/avatars/1545157265831759903/6fa69786a7cefc30c52d87682e182a11.webp?size=128",
     "online": true,
-    "uptimeSeconds": 2101,
+    "uptimeSeconds": 2401,
     "guildCount": 1,
     "userCount": 3,
     "ping": 77,
@@ -13,17 +13,22 @@
     "node": "v22.23.5",
     "telemetry": {
       "startedAt": "2026-12-09T04:52:13.246Z",
-      "uptimeSeconds": 2100,
-      "messages": 0,
+      "uptimeSeconds": 2400,
+      "messages": 2,
       "commands": 0,
-      "aiRequests": 0,
-      "aiErrors": 0,
-      "aiSuccessRate": null,
-      "toolCalls": 0,
-      "topTools": [],
+      "aiRequests": 2,
+      "aiErrors": 1,
+      "aiSuccessRate": 50,
+      "toolCalls": 1,
+      "topTools": [
+        {
+          "name": "send_channel_message",
+          "count": 1
+        }
+      ],
       "topCommands": [],
       "commandKinds": 0,
-      "lastSeenAt": null,
+      "lastSeenAt": "2026-12-09T05:27:58.446Z",
       "boots": 14,
       "lastBootAt": "2026-12-09T04:52:13.247Z"
     }
@@ -42,14 +47,14 @@
     },
     {
       "day": "2026-12-09",
-      "messages": 0,
+      "messages": 2,
       "commands": 0,
-      "aiRequests": 0,
+      "aiRequests": 2,
       "guilds": 1,
       "members": 3,
-      "dailyMessages": 0,
+      "dailyMessages": 2,
       "dailyCommands": 0,
-      "dailyAiRequests": 0
+      "dailyAiRequests": 2
     }
   ],
   "catalog": {
@@ -315,7 +320,16 @@
       "botOnline": true,
       "settings": {},
       "bridge": null,
-      "leaderboard": []
+      "leaderboard": [
+        {
+          "rank": 1,
+          "id": "918541990877089842",
+          "name": "Vynex",
+          "avatar": "https://cdn.discordapp.com/avatars/918541990877089842/5560bed278015b4e41ce8aba94e85b2e.webp?size=64",
+          "level": 0,
+          "xp": 0
+        }
+      ]
     }
   }
 }
