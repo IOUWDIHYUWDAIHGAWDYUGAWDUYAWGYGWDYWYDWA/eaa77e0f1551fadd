@@ -1,21 +1,21 @@
 {
   "version": 6,
-  "updatedAt": "2026-12-10T12:19:31.005Z",
+  "updatedAt": "2026-12-10T12:24:16.005Z",
   "bot": {
     "username": "Vybot#0084",
     "avatar": "https://cdn.discordapp.com/avatars/1545157265831759903/6fa69786a7cefc30c52d87682e182a11.webp?size=128",
     "online": true,
-    "uptimeSeconds": 17,
+    "uptimeSeconds": 302,
     "guildCount": 1,
     "userCount": 3,
-    "ping": 0,
-    "memoryMb": 120,
+    "ping": 41,
+    "memoryMb": 137,
     "node": "v22.23.5",
     "telemetry": {
       "startedAt": "2026-12-10T12:19:14.577Z",
-      "uptimeSeconds": 16,
+      "uptimeSeconds": 301,
       "messages": 3,
-      "commands": 4,
+      "commands": 5,
       "aiRequests": 3,
       "aiErrors": 1,
       "aiSuccessRate": 66.7,
@@ -29,7 +29,7 @@
       "topCommands": [
         {
           "name": "rank",
-          "count": 3
+          "count": 4
         },
         {
           "name": "menu",
@@ -37,7 +37,7 @@
         }
       ],
       "commandKinds": 2,
-      "lastSeenAt": "2026-12-10T12:12:21.814Z",
+      "lastSeenAt": "2026-12-10T12:20:31.630Z",
       "boots": 24,
       "lastBootAt": "2026-12-10T12:19:14.578Z"
     }
@@ -68,12 +68,12 @@
     {
       "day": "2026-12-10",
       "messages": 3,
-      "commands": 4,
+      "commands": 5,
       "aiRequests": 3,
       "guilds": 1,
       "members": 3,
       "dailyMessages": 0,
-      "dailyCommands": 3,
+      "dailyCommands": 4,
       "dailyAiRequests": 0
     }
   ],
