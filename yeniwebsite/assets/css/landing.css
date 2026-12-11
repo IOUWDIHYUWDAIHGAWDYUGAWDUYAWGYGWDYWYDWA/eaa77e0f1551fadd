@@ -1660,3 +1660,85 @@ code, kbd, .mono {
   .v3-bar-pair { height: 100px; }
   .v3-history-legend { font-size: 11.5px; }
 }
+
+/* ==========================================================================
+   v4 — Professional pass (2026-12-11): flat neutral surfaces, one accent,
+   no glow/gradient decoration, real product imagery, ruled data rows.
+   ========================================================================== */
+:root {
+  --nav-h: 68px;
+  --bg: #0a0a0b;
+  --bg-soft: #101012;
+  --surface: #131316;
+  --surface-2: #17171b;
+  --surface-3: #1d1d21;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #fafafa;
+  --text-2: #a1a1aa;
+  --text-3: #8b8b93;
+  --accent-2: #5865f2;
+  --accent-soft: rgba(88, 101, 242, 0.12);
+  --accent-line: rgba(88, 101, 242, 0.5);
+}
+
+body { background: var(--bg); }
+
+::selection { background: #5865f2; color: #fff; }
+* { scrollbar-width: thin; scrollbar-color: #3f3f46 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 8px; border: 2px solid #0a0a0b; }
+::-webkit-scrollbar-track { background: transparent; }
+:focus-visible { outline: 2px solid #8b96ff; outline-offset: 2px; border-radius: 4px; }
+
+.nav { background: rgba(10, 10, 11, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+.v2-hero { background: var(--bg); min-height: 0; padding: calc(var(--nav-h) + 56px) 0 72px; }
+.v2-hero-title { letter-spacing: -0.025em; text-wrap: balance; max-width: 16ch; }
+h1, h2, h3 { letter-spacing: -0.02em; }
+h2 { text-wrap: balance; }
+.gradient-text { background: none; -webkit-background-clip: initial; background-clip: initial; -webkit-text-fill-color: currentColor; color: inherit; }
+
+/* Real product frame (actual /rank output) */
+.app-frame { margin: 0; border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden; background: var(--surface); }
+.app-frame img { display: block; width: 100%; height: auto; }
+
+/* Buttons: solid, quiet hover lift, no glow */
+.v2-btn-discord { box-shadow: none; }
+.v2-btn-discord:hover { box-shadow: none; transform: translateY(-2px); }
+.v2-btn-discord:active { transform: translateY(0); }
+.v2-btn-secondary:hover, .btn-primary:hover { transform: translateY(-2px); }
+
+/* Status lines replace decorative eyebrows (elements kept for live-stats.js) */
+.v3-live-eyebrow, .v3-catalog-eyebrow {
+  font-family: var(--font); font-size: 13px; font-weight: 600;
+  letter-spacing: 0; text-transform: none; color: var(--text-2); margin-bottom: 10px;
+}
+.v3-live-state::before { box-shadow: none; }
+.v3-live-state[data-tone="live"]::before { box-shadow: none; }
+
+/* Live numbers as ruled rows, not a hero-metric card grid */
+.v3-live-grid { gap: 0; }
+.v3-live-card {
+  background: transparent; border: 0; border-top: 1px solid var(--border);
+  border-radius: 0; padding: 18px 4px 20px;
+}
+.v3-live-card > span { font-family: var(--font); font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--text-2); }
+.v3-live-card > strong { font-size: 32px; letter-spacing: -0.02em; }
+.v3-usage { background: transparent; border-radius: 0; border: 0; border-top: 1px solid var(--border); padding: 20px 4px 0; }
+
+/* Catalogue: flat panels, single border declaration */
+.v3-catalog-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: none; }
+.v3-catalog-card:hover { transform: translateY(-2px); }
+.v3-catalog-list code { font-variant-numeric: tabular-nums; }
+
+/* CTA: flat surface instead of gradient panel */
+.v2-cta-box { background: var(--surface); border: 1px solid var(--border); box-shadow: none; }
+
+/* Sections: flat grounds */
+.v3-live, .v3-catalog, .v3-history { background: var(--bg); }
+
+/* Linked cards lift 2px on hover (quiet micro-interaction) */
+.v3-live-card { transition: transform 160ms ease; }
+.v3-live-card:hover { transform: translateY(-2px); }
+.nav .btn-primary, .nav .btn { white-space: nowrap; }

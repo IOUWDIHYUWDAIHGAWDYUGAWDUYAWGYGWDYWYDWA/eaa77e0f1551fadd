@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/main.css?v=2.0.0">
-  <link rel="stylesheet" href="assets/css/landing.css?v=3.1.0">
+  <link rel="stylesheet" href="assets/css/landing.css?v=4.0.0">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
         <span>VY<span class="brand-v">Bot</span></span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#core-explorer" data-i18n="nav.features">Features</a>
+        <a href="#catalog" data-i18n="nav.features">Features</a>
         <a href="commands/" data-i18n="nav.commands">Commands</a>
         <a href="docs/" data-i18n="nav.docs">Documentation</a>
         <a href="status/" data-i18n="nav.status">Status</a>
@@ -89,32 +89,7 @@
             </p>
           </div>
 
-          <div class="sim-shell" aria-label="Interactive VYBot command preview">
-            <div class="sim-topbar">
-              <div class="sim-channel">
-                <span class="sim-channel-hash" aria-hidden="true">#</span>
-                <span id="sim-channel-name">bot-commands</span>
-              </div>
-              <span class="sim-live-tag" data-i18n="sim.badge">Live Preview</span>
-            </div>
-
-            <div class="sim-tabs" role="tablist" aria-label="Sample slash commands">
-              <button class="sim-tab" type="button" role="tab" aria-selected="true" data-sim="rank">/rank</button>
-              <button class="sim-tab" type="button" role="tab" aria-selected="false" data-sim="guvenlik">/guvenlik</button>
-              <button class="sim-tab" type="button" role="tab" aria-selected="false" data-sim="cal">/cal</button>
-              <button class="sim-tab" type="button" role="tab" aria-selected="false" data-sim="cekilis">/cekilis</button>
-              <button class="sim-tab" type="button" role="tab" aria-selected="false" data-sim="ban">/ban</button>
-            </div>
-
-            <div class="sim-stage" id="sim-stage" aria-live="polite"></div>
-
-            <div class="sim-foot">
-              <div class="sim-input-bar">
-                <code id="sim-input-cmd">/rank @Kayra</code>
-                <span data-i18n="sim.hint">Click a command above</span>
-              </div>
-            </div>
-          </div>
+          <figure class="app-frame" aria-label="VYBot /rank command output"><img src="assets/img/rank-card.png" alt="VYBot /rank komutunun ürettiği seviye kartı" width="850" height="250"></figure>
         </div>
       </div>
     </section>
@@ -225,59 +200,6 @@
       </div>
     </section>
 
-    <!-- ================= IMMERSIVE 100VH 3D HEXAGONAL PLANET + LEADER-LINE CALLOUT ================= -->
-    <section class="v2-core-section" id="core-explorer">
-      <div class="v2-scrolly-wrap">
-        <div class="v2-scrolly-sticky">
-          <div class="v2-core-canvas" id="hex-core-scene"></div>
-
-          <span class="v2-core-hint" data-i18n="core.hint">Click a hexagon or drag to rotate · Spins on scroll</span>
-
-          <!-- Real-time SVG Leader Line pointing directly from the active 3D hexagon -->
-          <svg class="hex-callout-svg" id="hex-callout-svg" aria-hidden="true">
-            <path class="hex-leader-glow" id="hex-leader-glow" d="" />
-            <path class="hex-leader-line" id="hex-leader-line" d="" />
-            <circle class="hex-target-ring" id="hex-target-ring" cx="-100" cy="-100" r="10" />
-            <circle class="hex-target-dot" id="hex-target-dot" cx="-100" cy="-100" r="4.5" />
-          </svg>
-
-          <!-- Floating Speech Bubble Callout -->
-          <aside class="hex-bubble" id="hex-core-card" aria-live="polite">
-            <div class="v2-core-card-head">
-              <span class="v2-core-badge" id="hex-core-badge">SEKTÖR #01 / 92</span>
-              <a class="f-link" id="hex-core-link" href="commands/#komut-ban">Komutları gör</a>
-            </div>
-            <h2 id="hex-core-title">Moderasyon &amp; Kalıcı Sicil</h2>
-            <p id="hex-core-desc">Ban, kick, timeout ve uyarılar SQLite veritabanına kalıcı işlenir; her işlem otomatik olarak mod-log kanalına düşer.</p>
-            <div class="v2-core-cmds" id="hex-core-cmds">
-              <code>/ban</code><code>/kick</code><code>/timeout</code><code>/uyar</code><code>/sicil</code>
-            </div>
-          </aside>
-
-          <!-- Compact Bottom Sector Dock -->
-          <nav class="v2-scrolly-dock" role="tablist" aria-label="VYBot sectors" id="hex-core-pills">
-            <button class="v2-rail-btn" type="button" role="tab" aria-selected="true" data-core-idx="0"><span class="v2-rail-num">01</span><span>Moderasyon</span></button>
-            <button class="v2-rail-btn" type="button" role="tab" aria-selected="false" data-core-idx="1"><span class="v2-rail-num">02</span><span>Güvenlik</span></button>
-            <button class="v2-rail-btn" type="button" role="tab" aria-selected="false" data-core-idx="2"><span class="v2-rail-num">03</span><span>Müzik</span></button>
-            <button class="v2-rail-btn" type="button" role="tab" aria-selected="false" data-core-idx="3"><span class="v2-rail-num">04</span><span>Seviye &amp; XP</span></button>
-            <button class="v2-rail-btn" type="button" role="tab" aria-selected="false" data-core-idx="4"><span class="v2-rail-num">05</span><span>Ticket</span></button>
-            <button class="v2-rail-btn" type="button" role="tab" aria-selected="false" data-core-idx="5"><span class="v2-rail-num">06</span><span>Rol Paneli</span></button>
-            <button class="v2-rail-btn" type="button" role="tab" aria-selected="false" data-core-idx="6"><span class="v2-rail-num">07</span><span>Çekiliş &amp; Panel</span></button>
-          </nav>
-        </div>
-
-        <div class="v2-scrolly-triggers" aria-hidden="true">
-          <div class="v2-scrolly-step" data-step-idx="0"></div>
-          <div class="v2-scrolly-step" data-step-idx="1"></div>
-          <div class="v2-scrolly-step" data-step-idx="2"></div>
-          <div class="v2-scrolly-step" data-step-idx="3"></div>
-          <div class="v2-scrolly-step" data-step-idx="4"></div>
-          <div class="v2-scrolly-step" data-step-idx="5"></div>
-          <div class="v2-scrolly-step" data-step-idx="6"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= FINAL CTA ================= -->
     <section class="v2-cta">
       <div class="container">
@@ -335,267 +257,9 @@
   <script src="assets/js/bridge.js"></script>
   <script src="assets/js/data/i18n.js"></script>
   <script type="module" src="assets/js/ui.js?v=2.0.0"></script>
-  <script src="assets/js/landing-simulator.js?v=3.0.0"></script>
+  
   <script src="assets/js/live-stats.js?v=3.2.0" defer></script>
   <script type="module" src="assets/js/bot-catalog.js?v=3.2.0"></script>
-  <script type="module">
-    document.addEventListener('contextmenu', (e) => e.preventDefault());
-    const CORE_DATA = [
-      {
-        pill: { en: 'Moderation', tr: 'Moderasyon' },
-        region: { en: 'Moderation Region', tr: 'Moderasyon Bölgesi' },
-        cmds: ['/ban', '/kick', '/timeout', '/untimeout', '/uyar', '/sicil', '/temizle'],
-        href: 'commands/#komut-ban',
-        sectors: [
-          { cmd: '/ban', tr: 'Kalıcı Yasaklama (/ban)', en: 'Permanent Ban (/ban)', desc_tr: 'Kuralları ihlal eden üyeyi sebebiyle birlikte sunucudan yasaklar ve sicile işler.', desc_en: 'Bans a member with a reason and logs the case permanently.' },
-          { cmd: '/kick', tr: 'Sunucudan Atma (/kick)', en: 'Kick Member (/kick)', desc_tr: 'Üyeyi sunucudan atar ve mod-log kanalına otomatik kayıt düşer.', desc_en: 'Kicks a member and posts an automatic audit entry to mod-log.' },
-          { cmd: '/timeout', tr: 'Zaman Aşımı (/timeout)', en: 'Timeout (/timeout)', desc_tr: 'Belirlenen dakika boyunca üyenin mesaj ve ses yetkisini susturur.', desc_en: 'Temporarily mutes a member from chat and voice for a set duration.' },
-          { cmd: '/untimeout', tr: 'Susturma Kaldırma (/untimeout)', en: 'Remove Timeout (/untimeout)', desc_tr: 'Aktif zaman aşımı cezasını tek komutla erkenden kaldırır.', desc_en: 'Lifts an active timeout early with a single slash command.' },
-          { cmd: '/uyar', tr: 'Resmi Uyarı (/uyar)', en: 'Formal Warning (/uyar)', desc_tr: 'Üyeye resmi uyarı verir ve SQLite sicil geçmişine kaydeder.', desc_en: 'Issues a formal warning and saves it to the SQLite case history.' },
-          { cmd: '/sicil', tr: 'Ceza Geçmişi (/sicil)', en: 'Moderation History (/sicil)', desc_tr: 'Bir üyenin tüm geçmiş uyarı ve cezalarını listeler veya temizler.', desc_en: 'Displays or clears a member’s past warnings and punishments.' },
-          { cmd: '/temizle', tr: 'Toplu Mesaj Silme (/temizle)', en: 'Bulk Purge (/temizle)', desc_tr: 'Kanaldaki 1 ile 100 arasındaki mesajı tek seferde temizler.', desc_en: 'Deletes 1 to 100 messages at once in the active channel.' },
-        ],
-      },
-      {
-        pill: { en: 'Security', tr: 'Güvenlik' },
-        region: { en: 'Security Region', tr: 'Güvenlik Bölgesi' },
-        cmds: ['/guvenlik', '/dogrulama-kur', '/otorol', '/modlog'],
-        href: 'commands/#komut-guvenlik',
-        sectors: [
-          { cmd: 'Anti-Nuke', tr: 'Anti-Nuke Koruması', en: 'Anti-Nuke Guard', desc_tr: 'Yetkisiz toplu kanal ve rol silme girişimlerini gerçek zamanlı durdurur.', desc_en: 'Blocks unauthorized mass channel and role deletions in real time.' },
-          { cmd: 'Anti-Link', tr: 'Anti-Link Engeli', en: 'Anti-Link Filter', desc_tr: 'İzinsiz davet bağlantılarını ve reklam linklerini anında siler.', desc_en: 'Automatically removes unauthorized invites and advertisement links.' },
-          { cmd: 'Anti-Küfür', tr: 'Anti-Küfür Filtresi', en: 'Profanity Filter', desc_tr: 'Türkçe kelime ve küfür filtresiyle sohbeti temiz tutar.', desc_en: 'Keeps chat clean with real-time word and profanity filtering.' },
-          { cmd: 'Anti-Spam', tr: 'Anti-Spam & Flood', en: 'Anti-Spam & Flood', desc_tr: 'Hızlı mesaj yağmurunu ve spam saldırılarını otomatik engeller.', desc_en: 'Stops rapid message floods and automated spam raids.' },
-          { cmd: '/dogrulama-kur', tr: 'Butonlu Doğrulama (/dogrulama-kur)', en: 'Button Verification', desc_tr: 'Sahte hesapları elemek için fotoğraflı ve butonlu kayıt paneli kurar.', desc_en: 'Deploys a button-based verification panel to filter fake accounts.' },
-          { cmd: '/otorol', tr: 'Otomatik Rol (/otorol)', en: 'Auto-Role (/otorol)', desc_tr: 'Sunucuya yeni katılan her üyeye belirlenen rolü anında verir.', desc_en: 'Automatically assigns a starter role to every new member on join.' },
-          { cmd: '/modlog', tr: 'Denetim Kaydı (/modlog)', en: 'Audit Log (/modlog)', desc_tr: 'Mesaj silme, düzenleme, giriş-çıkış ve yetki olaylarını loglar.', desc_en: 'Logs message edits, deletions, joins, leaves and permission changes.' },
-        ],
-      },
-      {
-        pill: { en: 'Music', tr: 'Müzik' },
-        region: { en: 'Music Region', tr: 'Müzik Bölgesi' },
-        cmds: ['/cal', '/gec', '/kuyruk', '/durdur'],
-        href: 'commands/#komut-cal',
-        sectors: [
-          { cmd: '/cal', tr: 'Şarkı Çal (/cal)', en: 'Play Track (/cal)', desc_tr: 'YouTube, Spotify veya SoundCloud üzerinden şarkı adı ya da linkle çalar.', desc_en: 'Plays tracks from YouTube, Spotify or SoundCloud by name or URL.' },
-          { cmd: '/gec', tr: 'Sıradaki Şarkı (/gec)', en: 'Skip Track (/gec)', desc_tr: 'Çalan parçayı atlar ve kuyruktaki sıradaki şarkıya geçer.', desc_en: 'Skips the current track and jumps immediately to the next one.' },
-          { cmd: '/kuyruk', tr: 'Canlı Kuyruk (/kuyruk)', en: 'Live Queue (/kuyruk)', desc_tr: 'Müzik sırasındaki tüm şarkıları ve sürelerini listeler.', desc_en: 'Displays every upcoming song and duration in the voice queue.' },
-          { cmd: '/durdur', tr: 'Oynatıcıyı Durdur (/durdur)', en: 'Stop Player (/durdur)', desc_tr: 'Müziği durdurur, kuyruğu temizler ve ses kanalından ayrılır.', desc_en: 'Stops playback, clears the queue and disconnects cleanly.' },
-        ],
-      },
-      {
-        pill: { en: 'Level & XP', tr: 'Seviye & XP' },
-        region: { en: 'Leveling Region', tr: 'Seviye & XP Bölgesi' },
-        cmds: ['/rank', '/liderlik', '/seviye-odul'],
-        href: 'commands/#komut-rank',
-        sectors: [
-          { cmd: '/rank', tr: 'Canvas Rank Kartı (/rank)', en: 'Canvas Rank Card (/rank)', desc_tr: 'Üyenin seviyesini, XP ilerlemesini ve sunucu sırasını görsel kartta gösterir.', desc_en: 'Renders a custom Canvas card with level, XP progress and server rank.' },
-          { cmd: '/liderlik', tr: 'XP Liderlik Tablosu (/liderlik)', en: 'XP Leaderboard (/liderlik)', desc_tr: 'Sunucunun en aktif ve en yüksek seviyeli üyelerini sıralar.', desc_en: 'Ranks the most active and highest-leveled members on your server.' },
-          { cmd: '/seviye-odul', tr: 'Seviye Ödül Rolleri (/seviye-odul)', en: 'Level Reward Roles', desc_tr: 'Belirlenen seviyelere ulaşan üyelere otomatik ödül rolü tanımlar.', desc_en: 'Automatically grants reward roles when members reach target levels.' },
-        ],
-      },
-      {
-        pill: { en: 'Tickets', tr: 'Ticket' },
-        region: { en: 'Support Ticket Region', tr: 'Destek Bileti Bölgesi' },
-        cmds: ['/ticket-kur'],
-        href: 'commands/#komut-ticket-kur',
-        sectors: [
-          { cmd: '/ticket-kur', tr: 'Butonlu Bilet Paneli (/ticket-kur)', en: 'Ticket Panel (/ticket-kur)', desc_tr: 'Özel başlıklı ve butonlu destek talebi paneli oluşturur.', desc_en: 'Creates a button-based support ticket panel in any channel.' },
-          { cmd: 'Özel Kanal', tr: 'Otomatik Özel Kanal', en: 'Private Ticket Channels', desc_tr: 'Butona basan her üye için yalnızca yetkililerin gördüğü kanal açar.', desc_en: 'Opens a private channel visible only to the requester and staff.' },
-          { cmd: 'Transcript', tr: 'Sohbet Kaydı (Transcript)', en: 'Ticket Transcripts', desc_tr: 'Kapatılan destek taleplerinin konuşma geçmişini arşivler.', desc_en: 'Saves a readable transcript whenever a support ticket is closed.' },
-        ],
-      },
-      {
-        pill: { en: 'Role & Giveaway', tr: 'Rol & Çekiliş' },
-        region: { en: 'Roles & Giveaway Region', tr: 'Rol & Çekiliş Bölgesi' },
-        cmds: ['/rol-panel', '/cekilis'],
-        href: 'commands/#komut-rol-panel',
-        sectors: [
-          { cmd: '/rol-panel', tr: 'Butonlu Rol Paneli (/rol-panel)', en: 'Role Button Panel (/rol-panel)', desc_tr: 'Üyelerin tek tıkla 5 role kadar alıp bırakabileceği panel kurar.', desc_en: 'Lets members self-assign or remove up to 5 roles with buttons.' },
-          { cmd: '/cekilis', tr: 'Butonlu Çekiliş (/cekilis)', en: 'Button Giveaway (/cekilis)', desc_tr: 'Süre ve kazanan sayısı ayarlı, otomatik çekiliş başlatır.', desc_en: 'Starts a timed button giveaway with automatic winner selection.' },
-        ],
-      },
-      {
-        pill: { en: 'Admin & Panel', tr: 'Yönetim & Panel' },
-        region: { en: 'Management & Web Region', tr: 'Yönetim & Web Panel Bölgesi' },
-        cmds: ['/menu', '/yonetim', '/botbilgi', '/sistem', '/profil', '/sunucu'],
-        href: 'dashboard/',
-        sectors: [
-          { cmd: '/menu', tr: 'Ana Kontrol Menüsü (/menu)', en: 'Main Control Menu (/menu)', desc_tr: 'Tüm VYBot modüllerine tek butonlu etkileşimli menüden erişim sağlar.', desc_en: 'Opens the interactive main VYBot control panel inside Discord.' },
-          { cmd: '/yonetim', tr: 'Sunucu Yönetimi (/yonetim)', en: 'Server Overview (/yonetim)', desc_tr: 'Sunucu genel durumu ve yönetim araçlarını tek ekranda sunar.', desc_en: 'Displays server overview and management controls.' },
-          { cmd: '/profil', tr: 'Birleşik Profil Kartı (/profil)', en: 'Unified Profile Card (/profil)', desc_tr: 'Seviye, sicil ve sunucu verilerini tek görsel kartta birleştirir.', desc_en: 'Combines level, record and server stats into one card.' },
-          { cmd: '/botbilgi', tr: 'Canlı İstatistik (/botbilgi)', en: 'Live Bot Stats (/botbilgi)', desc_tr: 'Botun gecikme, bellek kullanımı ve sunucu istatistiklerini gösterir.', desc_en: 'Shows live latency, memory usage and server statistics.' },
-          { cmd: 'Dashboard', tr: 'Canlı Web Dashboard', en: 'Live Web Dashboard', desc_tr: 'Tarayıcı üzerinden Discord OAuth ile sunucu ayarlarını yönetir.', desc_en: 'Manage server settings from your browser via Discord OAuth.' },
-        ],
-      },
-    ];
-
-    let activeCoreIdx = 0;
-    let activeLocalIdx = 0;
-    let activeRegionTotal = 11;
-    const renderCoreCard = (idx, tileIdx, localIdx, regionTotal, animate = true) => {
-      const changed = idx !== activeCoreIdx || (typeof localIdx === 'number' && localIdx !== activeLocalIdx);
-      activeCoreIdx = idx;
-      if (typeof localIdx === 'number' && localIdx >= 0) activeLocalIdx = localIdx;
-      if (typeof regionTotal === 'number' && regionTotal > 0) activeRegionTotal = regionTotal;
-
-      const item = CORE_DATA[idx] || CORE_DATA[0];
-      const isPending = activeLocalIdx >= item.sectors.length;
-      const pendingLabels = [
-        { tr: 'Gelişmiş Otomatik Moderasyon', en: 'AI Auto-Moderation Rules', desc_tr: 'Yakında: Yapay zeka destekli bağlam analiziyle toksik davranışları otomatik yakalar.', desc_en: 'Coming soon: Context-aware auto-moderation for toxic behavior.' },
-        { tr: 'Akıllı Baskın (Raid) Koruması', en: 'Smart Raid Lockdown', desc_tr: 'Yakında: Ani üye akınlarında sunucuyu tek tıkla koruma moduna alır.', desc_en: 'Coming soon: Instant lockdown during sudden server raids.' },
-        { tr: 'DJ & Ses Efekt Filtreleri', en: 'DJ & Audio Filters', desc_tr: 'Yakında: Bassboost, nightcore ve 24/7 ses kanalı modu.', desc_en: 'Coming soon: Bassboost, nightcore and 24/7 voice channel mode.' },
-        { tr: 'Haftalık XP Turnuvaları', en: 'Weekly XP Seasons', desc_tr: 'Yakında: Sezonluk sıfırlanan liderlik tabloları ve özel rozetler.', desc_en: 'Coming soon: Seasonal XP resets and exclusive member badges.' },
-        { tr: 'Sunucu Rozetleri & Unvanlar', en: 'Server Badges & Titles', desc_tr: 'Yakında: Seviye ve aktiviteye göre kazanılan profil rozetleri ve unvanlar.', desc_en: 'Coming soon: Profile badges and titles earned through levels and activity.' },
-        { tr: 'Otomatik Bilet Değerlendirme', en: 'Ticket Feedback & SLA', desc_tr: 'Yakında: Kapanan destek talepleri sonrası üye memnuniyet puanı.', desc_en: 'Coming soon: Post-ticket satisfaction ratings and staff metrics.' },
-        { tr: 'Şartlı Çekiliş & Çoklu Rol', en: 'Conditional Giveaways', desc_tr: 'Yakında: Seviye veya rol şartlı çekilişler ve gelişmiş rol menüleri.', desc_en: 'Coming soon: Level/role-gated giveaways and dropdown role menus.' },
-        { tr: 'Sunucu Şablon & Yedekleme', en: 'Server Backup & Restore', desc_tr: 'Yakında: Kanal, rol ve izin yapılandırmalarını tek tıkla yedekleme.', desc_en: 'Coming soon: One-click backup and restore for channels and roles.' },
-      ];
-      const sector = isPending
-        ? pendingLabels[idx] || pendingLabels[0]
-        : item.sectors[activeLocalIdx];
-      const lang = document.documentElement.lang === 'tr' ? 'tr' : 'en';
-
-      const card = document.getElementById('hex-core-card');
-      const badge = document.getElementById('hex-core-badge');
-      const title = document.getElementById('hex-core-title');
-      const desc = document.getElementById('hex-core-desc');
-      const cmds = document.getElementById('hex-core-cmds');
-      const link = document.getElementById('hex-core-link');
-      if (badge) {
-        const sNum = String((activeLocalIdx % activeRegionTotal) + 1).padStart(2, '0');
-        const tNum = String(activeRegionTotal).padStart(2, '0');
-        if (isPending) {
-          badge.textContent = lang === 'tr'
-            ? `YAKINDA · ${item.region.tr.toUpperCase()} (${sNum}/${tNum})`
-            : `COMING SOON · ${item.region.en.toUpperCase()} (${sNum}/${tNum})`;
-          badge.style.background = 'rgba(148, 163, 184, 0.16)';
-          badge.style.borderColor = 'rgba(148, 163, 184, 0.45)';
-          badge.style.color = '#cbd5e1';
-        } else {
-          badge.textContent = `${item.region[lang].toUpperCase()} · ${sNum}/${tNum}`;
-          badge.style.background = '';
-          badge.style.borderColor = '';
-          badge.style.color = '';
-        }
-      }
-      if (title) title.textContent = sector[lang];
-      if (desc) desc.textContent = lang === 'tr' ? sector.desc_tr : sector.desc_en;
-      if (link) {
-        link.setAttribute('href', item.href);
-        link.textContent = lang === 'tr' ? 'Komutları gör' : 'View commands';
-      }
-      if (cmds) {
-        cmds.innerHTML = item.cmds
-          .map((c) => `<code style="${c === sector.cmd ? 'background:rgba(34,211,238,0.22);border-color:#22d3ee;color:#fff;' : ''}">${c}</code>`)
-          .join('');
-      }
-
-      if (card && animate && changed) {
-        card.classList.remove('is-entering');
-        void card.offsetWidth;
-        card.classList.add('is-entering');
-      }
-
-      document.querySelectorAll('#hex-core-pills .v2-rail-btn').forEach((btn, i) => {
-        btn.setAttribute('aria-selected', String(i === idx));
-        const label = btn.querySelector('span:last-child');
-        if (label && CORE_DATA[i]) label.textContent = CORE_DATA[i].pill[lang];
-      });
-    };
-
-    window.addEventListener('vybot:langchange', () => renderCoreCard(activeCoreIdx, undefined, activeLocalIdx, activeRegionTotal, false));
-    renderCoreCard(0, 0, 0, 11, false);
-
-    const glowPath = document.getElementById('hex-leader-glow');
-    const linePath = document.getElementById('hex-leader-line');
-    const targetDot = document.getElementById('hex-target-dot');
-    const targetRing = document.getElementById('hex-target-ring');
-    const bubbleEl = document.getElementById('hex-core-card');
-
-    const updateCallout = (pos) => {
-      if (!bubbleEl || !linePath || !glowPath || !targetDot || !targetRing) return;
-      const bw = bubbleEl.offsetWidth || 320;
-      const bh = bubbleEl.offsetHeight || 200;
-      const pad = 18;
-      const sx = Math.max(pad, Math.min(pos.w - pad, pos.x));
-      const sy = Math.max(76, Math.min(pos.h - 90, pos.y));
-
-      let bx, by, ax, ay, ex, ey;
-      if (pos.w < 760) {
-        // Mobile: anchor bubble above the bottom dock, leader line drops down from hexagon
-        bx = Math.max(16, (pos.w - bw) / 2);
-        by = Math.max(90, pos.h - bh - 84);
-        ax = bx + bw / 2;
-        ay = by;
-        ex = sx;
-        ey = (sy + ay) * 0.5;
-      } else {
-        // Desktop: place speech bubble on opposite side of the hexagon from planet center
-        const onRight = sx >= pos.w * 0.5;
-        const dir = onRight ? 1 : -1;
-        ex = sx + dir * 72;
-        ey = sy + (sy > pos.h * 0.55 ? -44 : 36);
-        const tipX = sx + dir * 130;
-        const tipY = ey;
-
-        bx = onRight ? tipX : tipX - bw;
-        by = tipY - bh * 0.48;
-        bx = Math.max(pad, Math.min(pos.w - bw - pad, bx));
-        by = Math.max(84, Math.min(pos.h - bh - 82, by));
-
-        ax = onRight ? bx : bx + bw;
-        ay = by + bh * 0.48;
-      }
-
-      const d = `M ${sx.toFixed(1)},${sy.toFixed(1)} L ${ex.toFixed(1)},${ey.toFixed(1)} L ${ax.toFixed(1)},${ay.toFixed(1)}`;
-      linePath.setAttribute('d', d);
-      glowPath.setAttribute('d', d);
-      targetDot.setAttribute('cx', sx.toFixed(1));
-      targetDot.setAttribute('cy', sy.toFixed(1));
-      targetRing.setAttribute('cx', sx.toFixed(1));
-      targetRing.setAttribute('cy', sy.toFixed(1));
-      bubbleEl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
-    };
-
-    const boot = async () => {
-      try {
-        const { mountScene } = await import('./assets/js/vybot-scene.js');
-        const hexCtrl = await mountScene(document.getElementById('hex-core-scene'), 'hexcore', {
-          implementedCounts: CORE_DATA.map((c) => c.sectors.length),
-          onActiveChange: (idx, tileIdx, localIdx, regionTotal) => renderCoreCard(idx, tileIdx, localIdx, regionTotal, true),
-          onProject: updateCallout,
-        });
-
-        document.querySelectorAll('#hex-core-pills .v2-rail-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.coreIdx || 0);
-            renderCoreCard(idx, undefined, true);
-            if (hexCtrl && typeof hexCtrl.focusIndex === 'function') {
-              hexCtrl.focusIndex(idx);
-            }
-          });
-        });
-
-        const steps = document.querySelectorAll('.v2-scrolly-step');
-        if (steps.length && 'IntersectionObserver' in window) {
-          const sio = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const idx = Number(entry.target.dataset.stepIdx || 0);
-                renderCoreCard(idx, undefined, true);
-                if (hexCtrl && typeof hexCtrl.setChapter === 'function') {
-                  hexCtrl.setChapter(idx);
-                }
-              }
-            });
-          }, { threshold: 0.45 });
-          steps.forEach((s) => sio.observe(s));
-        }
-      } catch (_) {}
-    };
-    if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1500 });
-    else setTimeout(boot, 180);
-  </script>
+  
 </body>
 </html>
