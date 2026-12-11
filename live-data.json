@@ -1,19 +1,19 @@
 {
   "version": 6,
-  "updatedAt": "2026-12-11T14:31:02.372Z",
+  "updatedAt": "2026-12-11T14:36:02.372Z",
   "bot": {
     "username": "Vybot#0084",
     "avatar": "https://cdn.discordapp.com/avatars/1545157265831759903/6fa69786a7cefc30c52d87682e182a11.webp?size=128",
     "online": true,
-    "uptimeSeconds": 12001,
+    "uptimeSeconds": 12301,
     "guildCount": 1,
     "userCount": 3,
-    "ping": 63,
+    "ping": 61,
     "memoryMb": 145,
     "node": "v22.23.5",
     "telemetry": {
       "startedAt": "2026-12-11T11:11:01.598Z",
-      "uptimeSeconds": 12000,
+      "uptimeSeconds": 12300,
       "messages": 3,
       "commands": 10,
       "aiRequests": 4,
