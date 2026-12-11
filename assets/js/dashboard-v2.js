@@ -1,5 +1,8 @@
 const $=(s,r=document)=>r.querySelector(s);const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const bridgeParam=new URLSearchParams(location.search).get('bridge');let bridgeHost='';try{if(bridgeParam){const u=new URL(bridgeParam,location.href);if(u.protocol==='http:'||u.protocol==='https:')bridgeHost=u.href.replace(/\/+$/,'');}}catch{}
+// Canlı API Cloudflare Worker'da (aynı köken şartı: worker CORS vermez).
+// Pages kopyası yalnızca giriş kapısıdır; worker paneline yönlendirir.
+if(!bridgeHost&&location.hostname.endsWith('github.io'))location.replace('https://vybot-login.vybot-eaa77e0f1551fadd.workers.dev/dashboard/');
 const apiRoot=bridgeHost?new URL(bridgeHost+'/api/'):new URL('/api/',location.origin);
 // GitHub Pages gibi statik barındırmada aynı kökte API yoktur; bridge yoksa yoklama yapıp 404 üretmeyiz.
 const apiConfigured=Boolean(bridgeHost)||!location.hostname.endsWith('github.io');const tr=new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'short'});const nf=new Intl.NumberFormat('tr-TR');
