@@ -11,10 +11,9 @@ on:
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
+# Üst düzey varsayılan salt okunur; pages/id-token yetkisi yalnızca deploy job'ında.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -22,11 +21,16 @@ concurrency:
 
 jobs:
   deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      # Not: Action sürümleri mevcut major'lerde (@v4/@v2) bırakıldı; SHA pin önerilir (SHA uydurulmadı).
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -35,12 +39,71 @@ jobs:
 
       - name: Build Pages artifact
         run: |
+          set -eu
+          # Allowlist: yalnızca canlı kullanılan dosyalar site/'e kopyalanır.
+          # Bilinçli hariç: *.zip, *.md, *.bat, .env* ve referanssız ölü/demo
+          # dosyalar (landing-simulator.js, professional-dashboard.js/.css,
+          # vybot-scene.js, feature-orbs.js, dashboard-auth.js,
+          # commands-explorer.js, live-stats.js, status.js,
+          # vendor/three.module.js, data/inventory-en.json, img/logo-full.png).
           rm -rf site
-          cp -a yeniwebsite site
-          mkdir -p site/dashboard site/assets/css site/assets/js
-          cp dashboard/index.html site/dashboard/index.html
+          mkdir -p site/assets/css site/assets/js/data site/assets/img \
+                   site/dashboard site/commands site/docs \
+                   site/privacy site/status site/terms
+
+          cp yeniwebsite/index.html site/index.html
+          if [ -f yeniwebsite/404.html ]; then cp yeniwebsite/404.html site/404.html; fi
+          if [ -f yeniwebsite/.nojekyll ]; then cp yeniwebsite/.nojekyll site/.nojekyll; fi
+          if [ -f yeniwebsite/robots.txt ]; then cp yeniwebsite/robots.txt site/robots.txt; fi
+          if [ -f yeniwebsite/sitemap.xml ]; then cp yeniwebsite/sitemap.xml site/sitemap.xml; fi
+
+          # Ana menü/footer bağlantılarının hedefi olan alt sayfalar.
+          for sayfa in commands docs privacy status terms; do
+            cp "yeniwebsite/$sayfa/index.html" "site/$sayfa/index.html"
+          done
+
+          cp yeniwebsite/assets/css/main.css site/assets/css/main.css
+          cp yeniwebsite/assets/css/landing.css site/assets/css/landing.css
           cp assets/css/dashboard-v2.css site/assets/css/dashboard-v2.css
+
+          # Canlı JS girişleri + bunların import ettiği data modülleri.
+          cp yeniwebsite/assets/js/data/config.js site/assets/js/data/config.js
+          cp yeniwebsite/assets/js/data/i18n.js site/assets/js/data/i18n.js
+          cp yeniwebsite/assets/js/data/commands.js site/assets/js/data/commands.js
+          cp yeniwebsite/assets/js/data/ai-tools.js site/assets/js/data/ai-tools.js
+          cp yeniwebsite/assets/js/bridge.js site/assets/js/bridge.js
+          cp yeniwebsite/assets/js/app.js site/assets/js/app.js
+          cp yeniwebsite/assets/js/ui.js site/assets/js/ui.js
+          cp yeniwebsite/assets/js/bot-catalog.js site/assets/js/bot-catalog.js
           cp assets/js/dashboard-v2.js site/assets/js/dashboard-v2.js
+
+          cp yeniwebsite/assets/img/favicon.svg site/assets/img/favicon.svg
+          cp yeniwebsite/assets/img/logo.png site/assets/img/logo.png
+          cp yeniwebsite/assets/img/rank-card.png site/assets/img/rank-card.png
+
+          # Kök dashboard: panel yönlendiricisi (dashboard-v2 css/js yukarıda).
+          cp dashboard/index.html site/dashboard/index.html
+
+      - name: Yayın öncesi hassas dosya denetimi (site/_site)
+        run: |
+          set -eu
+          checked=0
+          for dir in site _site; do
+            [ -d "$dir" ] || continue
+            checked=1
+            echo "Denetleniyor: $dir"
+            forbidden=$(find "$dir" -type f \( -name 'live-data.json' -o -name '.env' -o -name '*.zip' -o -name '*.sqlite' \) -print)
+            if [ -n "$forbidden" ]; then
+              echo "::error::Yasaklı dosyalar yayın artefaktında bulundu:"
+              echo "$forbidden"
+              exit 1
+            fi
+          done
+          if [ "$checked" -ne 1 ]; then
+            echo "::error::Denetlenecek site/_site dizini bulunamadı."
+            exit 1
+          fi
+          echo "Hassas dosya denetimi geçti."
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
