@@ -80,6 +80,13 @@ jobs:
           # live-data dalına GERÇEK telemetri yazılabilmesi için gerekli:
           # bu değişken olmadan bot → site senkronu sessizce atlanıyordu.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Discord OAuth (dashboard girişi): secret tanımlı değilse API
+          # oauthConfigured=false döner, panel bunu dürüstçe gösterir.
+          DISCORD_CLIENT_SECRET: ${{ secrets.DISCORD_CLIENT_SECRET }}
+          DISCORD_OAUTH_REDIRECT_URI: ${{ secrets.DISCORD_OAUTH_REDIRECT_URI }}
+          DASHBOARD_ORIGINS: ${{ secrets.DASHBOARD_ORIGINS }}
+          DASHBOARD_ORIGIN: ${{ secrets.DASHBOARD_ORIGIN }}
+          VYBOT_COOKIE_SAMESITE: ${{ secrets.VYBOT_COOKIE_SAMESITE }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set +e

@@ -94,63 +94,6 @@
       </div>
     </section>
 
-    <!-- ================= CANLI TELEMETRİ (bot → site) ================= -->
-    <section class="v3-live" id="live" aria-labelledby="live-title" data-live-band>
-      <div class="container">
-        <div class="v3-live-head">
-          <div class="v3-live-copy">
-            <span class="v3-live-eyebrow"><span class="v3-live-state" data-live="state" data-tone="loading">Bağlantı kuruluyor</span></span>
-            <h2 id="live-title" data-i18n="live.title">Numbers the bot actually produced.</h2>
-            <p data-i18n="live.lead">Every figure below comes from the running bot: the servers it is connected to, the people it reaches, the commands it executed and the AI replies it produced. Nothing here is estimated.</p>
-          </div>
-          <a class="v3-live-link" href="status/" data-i18n="live.status">Open status page</a>
-        </div>
-
-        <div class="v3-live-grid">
-          <article class="v3-live-card">
-            <span data-i18n="live.servers">Discord servers</span>
-            <strong data-live="guilds">—</strong>
-            <small data-i18n="live.servers.desc">Servers the bot is in right now</small>
-          </article>
-          <article class="v3-live-card">
-            <span data-i18n="live.members">People reached</span>
-            <strong data-live="members">—</strong>
-            <small data-i18n="live.members.desc">Members inside those servers</small>
-          </article>
-          <article class="v3-live-card">
-            <span data-i18n="live.commands">Commands executed</span>
-            <strong data-live="commands">—</strong>
-            <small data-i18n="live.commands.desc">Slash commands handled since the last restart</small>
-          </article>
-          <article class="v3-live-card">
-            <span data-i18n="live.ai">AI answers</span>
-            <strong data-live="ai">—</strong>
-            <small data-i18n="live.ai.desc">Model replies delivered in chat</small>
-          </article>
-        </div>
-
-        <div class="v3-usage">
-          <div class="v3-usage-col">
-            <h3 data-i18n="live.usage.commands">Most used commands</h3>
-            <ol class="v3-usage-list" data-live="topCommands"><li class="v3-usage-empty">—</li></ol>
-          </div>
-          <div class="v3-usage-col">
-            <h3 data-i18n="live.usage.tools">AI tools the bot called</h3>
-            <ol class="v3-usage-list" data-live="topTools"><li class="v3-usage-empty">—</li></ol>
-          </div>
-          <p class="v3-usage-meta" data-live="usageMeta"></p>
-        </div>
-
-        <p class="v3-live-foot">
-          <span data-live="uptime">Çalışma süresi —</span>
-          <span data-live="ping">Gecikme —</span>
-          <span data-live="boots"></span>
-          <span data-live="updated">Son sinyal yok</span>
-        </p>
-        <p class="v3-live-note" data-live="note"></p>
-      </div>
-    </section>
-
     <!-- ================= BOT KATALOĞU (botun kendi komut/araç listesi) ================= -->
     <section class="v3-catalog" id="catalog" aria-labelledby="catalog-title" data-catalog-band>
       <div class="container">
@@ -176,27 +119,6 @@
           </article>
         </div>
         <p class="v3-catalog-note" data-catalog="note"></p>
-      </div>
-    </section>
-
-    <!-- ================= TELEMETRİ GEÇMİŞİ (botun günlük kayıtları) ================= -->
-    <section class="v3-history" id="history" aria-labelledby="history-title" data-history-band>
-      <div class="container">
-        <div class="v3-catalog-head">
-          <div>
-            <span class="v3-catalog-eyebrow"><span class="v3-live-state" data-history="state" data-tone="loading">Bağlanıyor</span></span>
-            <h2 id="history-title" data-i18n="history.title">The last 14 days, from the bot's own records.</h2>
-            <p data-i18n="history.lead">The bot writes its counters to SQLite every day; this chart is drawn from those rows. If no row exists yet, you see an explicit empty state instead of numbers.</p>
-          </div>
-          <ul class="v3-history-legend">
-            <li class="v3-legend-cmd" data-i18n="history.legend.commands">Commands</li>
-            <li class="v3-legend-ai" data-i18n="history.legend.ai">AI answers</li>
-          </ul>
-        </div>
-        <p class="v3-history-totals" data-history="totals"></p>
-        <div class="v3-history-chart" data-history-chart hidden></div>
-        <p class="v3-history-empty" data-history-empty>Henüz günlük kayıt yok.</p>
-        <p class="v3-catalog-note" data-history="note"></p>
       </div>
     </section>
 
@@ -258,7 +180,7 @@
   <script src="assets/js/data/i18n.js"></script>
   <script type="module" src="assets/js/ui.js?v=2.0.0"></script>
   
-  <script src="assets/js/live-stats.js?v=3.2.0" defer></script>
+  
   <script type="module" src="assets/js/bot-catalog.js?v=3.2.0"></script>
   
 </body>
