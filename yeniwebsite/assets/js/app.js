@@ -70,7 +70,8 @@ async function initStatus(){
    if(window.VybotBridge&&window.VybotBridge.loadLive){const res=await window.VybotBridge.loadLive();return res.data;}
    if(cfg.liveDataUrl){const r=await fetch(cfg.liveDataUrl,{cache:'no-store',signal:AbortSignal.timeout(cfg.liveDataTimeoutMs||8000)});if(!r.ok)throw new Error('Veri kaynağına ulaşılamadı.');return r.json();}
    return api('status');};
-  const [status,health]=await Promise.allSettled([feed(),api('health')]);
+  // API adresi yapılandırılmadıysa health yoklaması yapma (Pages'da boşuna 404 + konsol hatası üretir).
+  const [status,health]=await Promise.allSettled([feed(),apiHost?api('health'):Promise.reject(new Error('api not configured'))]);
   let result;
   if(status.status==='fulfilled'){result=assessStatus(status.value);$('#status-time').textContent=status.value.updatedAt?'Kaynak zamanı: '+new Date(status.value.updatedAt).toLocaleString('tr-TR'):'Kaynak zamanı yayımlanmadı.';}else{result={state:'unknown',title:'Canlı durum verisi yok',detail:'Veri kaynağı bağlı değil veya şu anda yanıt vermiyor. Bu, botun kesin olarak çevrimdışı olduğu anlamına gelmez.'};$('#status-time').textContent='Son kontrol: '+new Date().toLocaleString('tr-TR');}
   const boots=Number(status.status==='fulfilled'&&status.value?.bot?.telemetry?.boots)||0;
@@ -143,6 +144,7 @@ function initDashboard(){
   catch(err){if(version!==selectionVersion)return;loading=false;mode='preview';guild=null;settings=structuredClone(defaults);$('#guild-select').value='';feedback(err.message,true);render();}
  });
  async function loadAuth(){
+  if(!apiHost){$('#login-button').disabled=true;$('#auth-desc').textContent='Discord girişi henüz yapılandırılmadı. Şimdilik etkileşimli demoyu kullanabilirsin.';return;}
   try{
    const health=await api('health');$('#login-button').disabled=!health.oauthConfigured;
    $('#auth-desc').textContent=health.oauthConfigured?'Güvenli Discord girişiyle yönetebildiğin sunucuları görüntüle.':'Discord girişi henüz yapılandırılmadı. Şimdilik etkileşimli demoyu kullanabilirsin.';

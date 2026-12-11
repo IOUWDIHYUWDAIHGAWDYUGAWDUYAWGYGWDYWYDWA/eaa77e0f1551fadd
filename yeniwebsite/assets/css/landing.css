@@ -1651,6 +1651,10 @@ code, kbd, .mono {
 }
 
 @media (max-width: 520px) {
+  .nav-actions [data-invite] { white-space: nowrap; font-size: 12px; padding-inline: 10px; }
+  .brand { font-size: 17px; }
+  .nav-actions { gap: 6px; }
+  .lang-toggle { padding-inline: 8px; font-size: 12px; }
   .v3-catalog-list li { grid-template-columns: 1fr; gap: 2px; }
   .v3-catalog-list span { -webkit-line-clamp: 3; }
   .v3-bar-pair { height: 100px; }
