@@ -1,19 +1,19 @@
 {
   "version": 6,
-  "updatedAt": "2026-12-11T17:01:02.383Z",
+  "updatedAt": "2026-12-11T17:01:44.121Z",
   "bot": {
     "username": "Vybot#0084",
     "avatar": "https://cdn.discordapp.com/avatars/1545157265831759903/6fa69786a7cefc30c52d87682e182a11.webp?size=128",
     "online": true,
-    "uptimeSeconds": 21001,
+    "uptimeSeconds": 16,
     "guildCount": 1,
     "userCount": 3,
-    "ping": 61,
-    "memoryMb": 149,
+    "ping": 0,
+    "memoryMb": 120,
     "node": "v22.23.5",
     "telemetry": {
-      "startedAt": "2026-12-11T11:11:01.598Z",
-      "uptimeSeconds": 21000,
+      "startedAt": "2026-12-11T17:01:28.252Z",
+      "uptimeSeconds": 15,
       "messages": 3,
       "commands": 10,
       "aiRequests": 4,
@@ -46,8 +46,8 @@
       ],
       "commandKinds": 4,
       "lastSeenAt": "2026-12-11T06:41:52.392Z",
-      "boots": 33,
-      "lastBootAt": "2026-12-11T11:11:01.598Z"
+      "boots": 34,
+      "lastBootAt": "2026-12-11T17:01:28.253Z"
     }
   },
   "history": [
@@ -333,22 +333,6 @@
       "channels": 17,
       "roles": 9,
       "botOnline": true,
-      "settings": {
-        "guild_id": "1536835757132751048",
-        "mod_log_channel": null,
-        "welcome_channel": null,
-        "welcome_message": "Sunucumuza hoş geldin {user}!",
-        "leave_channel": null,
-        "autorole_id": null,
-        "verify_role_id": null,
-        "verify_channel_id": null,
-        "anti_nuke": 1,
-        "anti_link": 1,
-        "anti_swear": 1,
-        "anti_spam": 1,
-        "level_system": 1
-      },
-      "bridge": null,
       "leaderboard": [
         {
           "rank": 1,
