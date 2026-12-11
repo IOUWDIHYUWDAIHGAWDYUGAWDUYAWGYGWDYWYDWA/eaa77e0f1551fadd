@@ -1,19 +1,19 @@
 {
   "version": 6,
-  "updatedAt": "2026-12-11T06:53:45.477Z",
+  "updatedAt": "2026-12-11T06:57:15.895Z",
   "bot": {
     "username": "Vybot#0084",
     "avatar": "https://cdn.discordapp.com/avatars/1545157265831759903/6fa69786a7cefc30c52d87682e182a11.webp?size=128",
     "online": true,
-    "uptimeSeconds": 1201,
+    "uptimeSeconds": 16,
     "guildCount": 1,
     "userCount": 3,
-    "ping": 84,
-    "memoryMb": 144,
+    "ping": 0,
+    "memoryMb": 118,
     "node": "v22.23.5",
     "telemetry": {
-      "startedAt": "2026-12-11T06:33:44.540Z",
-      "uptimeSeconds": 1200,
+      "startedAt": "2026-12-11T06:56:59.918Z",
+      "uptimeSeconds": 15,
       "messages": 3,
       "commands": 10,
       "aiRequests": 4,
@@ -46,8 +46,8 @@
       ],
       "commandKinds": 4,
       "lastSeenAt": "2026-12-11T06:41:52.392Z",
-      "boots": 29,
-      "lastBootAt": "2026-12-11T06:33:44.540Z"
+      "boots": 30,
+      "lastBootAt": "2026-12-11T06:56:59.918Z"
     }
   },
   "history": [
@@ -97,16 +97,12 @@
     }
   ],
   "catalog": {
-    "commandCount": 39,
+    "commandCount": 33,
     "toolCount": 22,
     "commands": [
       {
         "name": "anket",
         "description": "Kanala canlı sonuçlu bir anket açar."
-      },
-      {
-        "name": "bakiye",
-        "description": "Mevcut cüzdan ve banka bakiyenizi görüntüler."
       },
       {
         "name": "ban",
@@ -119,10 +115,6 @@
       {
         "name": "cal",
         "description": "YouTube, Spotify veya SoundCloud üzerinden şarkı çalar."
-      },
-      {
-        "name": "calis",
-        "description": "Bir işte çalışarak para kazanırsınız (1 saat bekleme süresi)."
       },
       {
         "name": "cekilis",
@@ -145,20 +137,12 @@
         "description": "Çalan şarkıyı geçer ve sıradakine atlar."
       },
       {
-        "name": "gunluk",
-        "description": "24 saatlik günlük coin ödülünüzü alırsınız."
-      },
-      {
         "name": "guvenlik",
         "description": "Sunucu güvenlik ve koruma sistemlerini yönetin."
       },
       {
         "name": "kick",
         "description": "Bir üyeyi sunucudan atar."
-      },
-      {
-        "name": "kumar",
-        "description": "Cüzdanındaki coinlerle şansını dene."
       },
       {
         "name": "kuyruk",
@@ -186,7 +170,7 @@
       },
       {
         "name": "profil",
-        "description": "Kullanıcının seviye, bakiye, sicil ve sunucu verilerini gösteren özel kartı oluşturur."
+        "description": "Kullanıcının seviye, sicil ve sunucu verilerini gösteren özel kartı oluşturur."
       },
       {
         "name": "rank",
@@ -245,22 +229,14 @@
         "description": "Bir kanalın yavaş modunu ayarlar veya kapatır."
       },
       {
-        "name": "yazi-tura",
-        "description": "Yazı-tura atarak şansınızı deneyin ve coin kazanın."
-      },
-      {
         "name": "yonetim",
         "description": "Sunucu genel bakışı ve GitHub Actions kontrol panelini açar."
-      },
-      {
-        "name": "zenginler",
-        "description": "Sunucunun en zengin 10 kullanıcısını listeler."
       }
     ],
     "aiTools": [
       {
         "name": "lookup_member",
-        "description": "Sunucudaki herhangi bir üyeyi kullanıcı adı, görünen ad, etiket veya ID ile araştırır; rollerini, yetkilerini, seviyesini, bakiyesini ve sicil kayıtlarını döner"
+        "description": "Sunucudaki herhangi bir üyeyi kullanıcı adı, görünen ad, etiket veya ID ile araştırır; rollerini, yetkilerini, seviyesini ve sicil kayıtlarını döner."
       },
       {
         "name": "server_overview",
