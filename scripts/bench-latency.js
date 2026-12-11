@@ -138,7 +138,7 @@ function buildContext(counts) {
             ws: { ping: counts.ping || 0 },
             uptime: 0,
             guilds: { cache: coll(new Array(counts.guildCount).fill(0).map((_, i) => ({ id: 'g' + i }))) },
-            commands: coll([{ id: 'yardim' }, { id: 'menu' }, { id: 'ping' }, { id: 'rank' }, { id: 'bakiye' }]),
+            commands: coll([{ id: 'yardim' }, { id: 'menu' }, { id: 'ping' }, { id: 'rank' }, { id: 'liderlik' }]),
         },
         stamps,
         events,

@@ -20,16 +20,15 @@ const PRESETS = {
   ambient: { rings: 0, particles: 100, wire: false, opacity: 0.45, ringOpacity: 0 },
 };
 
-// 8 evenly distributed 3D Region Seeds on the sphere (Voronoi continents)
+// 7 evenly distributed 3D Region Seeds on the sphere (Voronoi continents)
 const REGION_SEEDS = [
   { idx: 0, dir: [0, 0.25, 1],       color: 0x5865f2, rotY: 0,                  rotX: 0.2 },   // 0: Moderasyon
   { idx: 1, dir: [0.85, 0.35, 0.55], color: 0x10b981, rotY: -Math.PI / 4,       rotX: 0.28 },  // 1: Güvenlik
   { idx: 2, dir: [1, -0.2, 0],       color: 0x06b6d4, rotY: -Math.PI / 2,       rotX: -0.15 }, // 2: Müzik
   { idx: 3, dir: [0.7, -0.35, -0.7], color: 0xa855f7, rotY: -(3 * Math.PI) / 4, rotX: -0.25 }, // 3: Seviye & XP
-  { idx: 4, dir: [0, 0.25, -1],      color: 0xf59e0b, rotY: -Math.PI,           rotX: 0.2 },   // 4: Ekonomi
-  { idx: 5, dir: [-0.85, 0.3, -0.5], color: 0xec4899, rotY: -(5 * Math.PI) / 4, rotX: 0.22 },  // 5: Ticket & Rol
-  { idx: 6, dir: [-1, -0.25, 0],     color: 0x3b82f6, rotY: -(3 * Math.PI) / 2, rotX: -0.18 }, // 6: Çekiliş
-  { idx: 7, dir: [-0.7, -0.3, 0.7],  color: 0x22d3ee, rotY: -(7 * Math.PI) / 4, rotX: -0.22 }, // 7: Yönetim & Panel
+  { idx: 4, dir: [-0.85, 0.3, -0.5], color: 0xec4899, rotY: -(4 * Math.PI) / 3.5, rotX: 0.22 },  // 4: Ticket & Rol
+  { idx: 5, dir: [-1, -0.25, 0],     color: 0x3b82f6, rotY: -(5 * Math.PI) / 3.5, rotX: -0.18 }, // 5: Çekiliş
+  { idx: 6, dir: [-0.7, -0.3, 0.7],  color: 0x22d3ee, rotY: -(6 * Math.PI) / 3.5, rotX: -0.22 }, // 6: Yönetim & Panel
 ].map((s) => {
   const len = Math.hypot(...s.dir);
   return { ...s, norm: s.dir.map((v) => v / len) };

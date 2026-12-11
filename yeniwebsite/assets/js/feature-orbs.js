@@ -1,7 +1,7 @@
 /**
  * VYBot — Professional Interactive Feature Orbs v2
  * ==================================================
- * 6 küre altıgen düzende yerleştirilir, aralarında ince bağlantı
+ * 5 küre halka düzende yerleştirilir, aralarında ince bağlantı
  * çizgileri vardır. Her küre bir özellik kategorisini temsil eder.
  */
 
@@ -9,7 +9,6 @@ export const FEATURE_ORBS = [
   { id: 'moderation', label: { en: 'Moderation', tr: 'Moderasyon' }, hint: { en: 'Keep order', tr: 'Düzeni sağla' }, color: 0x2b7fff, target: '#features' },
   { id: 'security',   label: { en: 'Security',   tr: 'Güvenlik' },   hint: { en: 'Your server, shielded', tr: 'Sunucun kalkanlı' }, color: 0x00d4ff, target: '#features' },
   { id: 'music',      label: { en: 'Music',      tr: 'Müzik' },      hint: { en: 'Heartbeat of voice', tr: 'Sesli odanın kalbi' }, color: 0x7c3aed, target: '#features' },
-  { id: 'economy',    label: { en: 'Economy',    tr: 'Ekonomi' },    hint: { en: 'Make members stay', tr: 'Üyeler istesin' }, color: 0xf59e0b, target: '#features' },
   { id: 'leveling',   label: { en: 'Leveling',   tr: 'Seviye' },     hint: { en: 'Reward activity', tr: 'Ödüllendir' }, color: 0x10b981, target: '#features' },
   { id: 'giveaway',   label: { en: 'Giveaway',   tr: 'Çekiliş' },    hint: { en: 'Auto winner pick', tr: 'Otomatik kazanan' }, color: 0xec4899, target: '#features' },
 ];

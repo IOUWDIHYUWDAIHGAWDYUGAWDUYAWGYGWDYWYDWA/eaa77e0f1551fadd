@@ -85,7 +85,6 @@ const FOLDER_META = {
   security: { id: 'guvenlik', label: { tr: 'Güvenlik', en: 'Security' } },
   music: { id: 'muzik', label: { tr: 'Müzik', en: 'Music' } },
   leveling: { id: 'seviye', label: { tr: 'Seviye', en: 'Leveling' } },
-  economy: { id: 'ekonomi', label: { tr: 'Ekonomi', en: 'Economy' } },
   giveaway: { id: 'cekilis', label: { tr: 'Çekiliş', en: 'Giveaway' } },
   roles: { id: 'roller', label: { tr: 'Roller', en: 'Roles' } },
   tickets: { id: 'ticket', label: { tr: 'Ticket', en: 'Tickets' } },

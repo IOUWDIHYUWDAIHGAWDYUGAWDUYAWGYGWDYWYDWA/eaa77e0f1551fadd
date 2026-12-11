@@ -10,7 +10,7 @@ MEE6 tarzı tanıtım sitesi `yeniwebsite/` klasöründe bulunur ve **GitHub Act
 
 ### Sitenin özellikleri
 * **Hero & Sunucuya Ekle** — OAuth davet butonu (Discord'a bot ekleme)
-* **Özellik kartları** — Güvenlik, seviye, ticket, roller, ekonomi, çekiliş
+* **Özellik kartları** — Güvenlik, seviye, ticket, roller, çekiliş
 * **Aranabilir komut tablosu** — 30+ slash komutu, kategori filtreli
 * **Kurulum adımları** — 3 adımda botu ayağa kaldırma
 
@@ -69,14 +69,7 @@ python -m http.server 8080
 * `/rol-panel` komutu ile 5 role kadar butonlu rol alma/çıkarma paneli oluşturabilirsiniz.
 * Üyeler butona basarak diledikleri rolleri kolayca alıp bırakabilirler.
 
-### 5. 💰 Ekonomi & Şans Oyunları
-* `/bakiye` • Cüzdan ve banka bakiyesi.
-* `/gunluk` • 24 saatlik günlük coin hediyesi.
-* `/calis` • Çeşitli mesleklerde çalışarak para kazanma.
-* `/kumar slot` • 3'lü meyve slot makinesi.
-* `/kumar yazi-tura` • Yazı-tura atarak bahsi ikiye katlama.
-
-### 6. 🎁 Çekiliş (Giveaway) Sistemi
+### 5. 🎁 Çekiliş (Giveaway) Sistemi
 * `/cekilis` • Süre, ödül ve kazanan sayısı belirleyerek butonlu otomatik çekiliş başlatır. Süre bittiğinde kazananları otomatik seçer ve etiketler.
 
 ---
@@ -146,10 +139,6 @@ npm start
 | **Seviye** | `/seviye-odul` | Seviye rol ödüllerini yönetir |
 | **Destek** | `/ticket-kur` | Butonlu destek bileti paneli oluşturur |
 | **Roller** | `/rol-panel` | Butonlu rol alma paneli kurar |
-| **Ekonomi** | `/bakiye` | Cüzdan ve banka bakiyesini gösterir |
-| **Ekonomi** | `/gunluk` | 24 saatlik hediye coin |
-| **Ekonomi** | `/calis` | Bir işte çalışıp para kazanır |
-| **Ekonomi** | `/kumar` | Slot makinesi veya Yazı-Tura oynar |
 | **Araçlar** | `/cekilis` | Otomatik butonlu çekiliş başlatır |
 | **Araçlar** | `/davet` | Botu başka sunuculara ekleme bağlantısını verir (Herkese açık) |
 | **Araçlar** | `/botbilgi` | Botun canlı istatistiklerini ve sunucu sayısını gösterir |
@@ -160,5 +149,5 @@ npm start
 ---
 
 ## 🛠️ Mimari & Veritabanı
-* **SQLite (better-sqlite3):** Botun tüm ayarları, seviyeleri, uyarıları ve bakiye bilgileri `data/vybot.sqlite` dosyasında güvenli bir şekilde saklanır.
+* **SQLite (better-sqlite3):** Botun tüm ayarları, seviyeleri, uyarıları ve seviyeleri `data/vybot.sqlite` dosyasında güvenli bir şekilde saklanır.
 * **Canvas (@napi-rs/canvas):** Yüksek performanslı ve sıfır harici sistem bağımlılığıyla MEE6 kalitesinde dinamik görseller üretir.

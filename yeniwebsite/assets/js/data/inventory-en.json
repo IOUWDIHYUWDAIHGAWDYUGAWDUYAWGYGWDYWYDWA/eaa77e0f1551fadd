@@ -36,24 +36,6 @@
     "seviye-odul": {
       "desc": "Level reward roles."
     },
-    "bakiye": {
-      "desc": "Wallet and bank card."
-    },
-    "gunluk": {
-      "desc": "Daily coin reward."
-    },
-    "calis": {
-      "desc": "Work for coins."
-    },
-    "kumar": {
-      "desc": "Slots or coin flip."
-    },
-    "zenginler": {
-      "desc": "Economy leaderboard."
-    },
-    "yazi-tura": {
-      "desc": "Flip a coin to win coins."
-    },
     "ban": {
       "desc": "Bans a member with a visual log."
     },

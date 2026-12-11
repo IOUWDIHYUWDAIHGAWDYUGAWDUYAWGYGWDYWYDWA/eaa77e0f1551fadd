@@ -5,7 +5,7 @@
 export const AI_TOOL_COUNT = 22;
 
 export const AI_TOOLS = [
-  { name: "lookup_member", desc: { tr: "Sunucudaki herhangi bir üyeyi kullanıcı adı, görünen ad, etiket veya ID ile araştırır; rollerini, yetkilerini, seviyesini, bakiyesini ve sicil kayıtlarını döner", en: "Sunucudaki herhangi bir üyeyi kullanıcı adı, görünen ad, etiket veya ID ile araştırır; rollerini, yetkilerini, seviyesini, bakiyesini ve sicil kayıtlarını döner" } },
+  { name: "lookup_member", desc: { tr: "Sunucudaki herhangi bir üyeyi kullanıcı adı, görünen ad, etiket veya ID ile araştırır; rollerini, yetkilerini, seviyesini ve sicil kayıtlarını döner.", en: "Sunucudaki herhangi bir üyeyi kullanıcı adı, görünen ad, etiket veya ID ile araştırır; rollerini, yetkilerini, seviyesini ve sicil kayıtlarını döner." } },
   { name: "server_overview", desc: { tr: "Sunucunun genel yapısını, üye sayısını, kanalları, rolleri, güvenlik kalkanı durumunu ve liderlik tablosunu getirir.", en: "Sunucunun genel yapısını, üye sayısını, kanalları, rolleri, güvenlik kalkanı durumunu ve liderlik tablosunu getirir." } },
   { name: "mod_action", desc: { tr: "Sunucuda moderasyon işlemi yapar (timeout, untimeout, warn, kick, ban, purge). YALNIZCA komutu isteyen kullanıcının Discord yetkisi varsa çalışır.", en: "Sunucuda moderasyon işlemi yapar (timeout, untimeout, warn, kick, ban, purge). YALNIZCA komutu isteyen kullanıcının Discord yetkisi varsa çalışır." } },
   { name: "manage_role", desc: { tr: "Bir üyeye rol verir veya alır. YALNIZCA isteyen kullanıcıda Rolleri Yönet (ManageRoles) yetkisi varsa çalışır.", en: "Bir üyeye rol verir veya alır. YALNIZCA isteyen kullanıcıda Rolleri Yönet (ManageRoles) yetkisi varsa çalışır." } },

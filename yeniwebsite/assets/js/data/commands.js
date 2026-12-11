@@ -3,8 +3,8 @@
 // Rebuild: npm run inventory
 
 export const INVENTORY_META = {
-  commandCount: 39,
-  categoryCount: 9,
+  commandCount: 33,
+  categoryCount: 8,
   aiToolCount: 22,
   securityGuardCount: 4,
 };
@@ -14,7 +14,6 @@ export const CATEGORIES = [
   { id: "guvenlik", label: { tr: "Güvenlik", en: "Security" }, count: 4 },
   { id: "muzik", label: { tr: "Müzik", en: "Music" }, count: 4 },
   { id: "seviye", label: { tr: "Seviye", en: "Leveling" }, count: 3 },
-  { id: "ekonomi", label: { tr: "Ekonomi", en: "Economy" }, count: 6 },
   { id: "cekilis", label: { tr: "Çekiliş", en: "Giveaway" }, count: 1 },
   { id: "roller", label: { tr: "Roller", en: "Roles" }, count: 1 },
   { id: "ticket", label: { tr: "Ticket", en: "Tickets" }, count: 1 },
@@ -30,15 +29,6 @@ export const COMMANDS = [
     permission: { tr: "Herkes", en: "Everyone" },
     options: [{"name":"soru","type":"metin","required":true,"description":"Anket sorusu","choices":[],"options":[]},{"name":"secenek1","type":"metin","required":true,"description":"1. seçenek","choices":[],"options":[]},{"name":"secenek2","type":"metin","required":true,"description":"2. seçenek","choices":[],"options":[]},{"name":"secenek3","type":"metin","required":false,"description":"3. seçenek (isteğe bağlı)","choices":[],"options":[]},{"name":"secenek4","type":"metin","required":false,"description":"4. seçenek (isteğe bağlı)","choices":[],"options":[]},{"name":"secenek5","type":"metin","required":false,"description":"5. seçenek (isteğe bağlı)","choices":[],"options":[]},{"name":"sure","type":"sayı","required":false,"description":"Anket kaç saat açık kalsın? (varsayılan 24)","choices":[],"options":[]},{"name":"coklu","type":"evet/hayır","required":false,"description":"Birden fazla seçenek işaretlenebilsin mi?","choices":[],"options":[]}],
     source: "src/commands/utility/anket.js",
-  },
-  {
-    name: "bakiye",
-    category: "ekonomi",
-    desc: { tr: "Mevcut cüzdan ve banka bakiyenizi görüntüler.", en: "Wallet and bank card." },
-    usage: "/bakiye [kullanici]",
-    permission: { tr: "Herkes", en: "Everyone" },
-    options: [{"name":"kullanici","type":"üye","required":false,"description":"Bakiyesi görüntülenecek üye","choices":[],"options":[]}],
-    source: "src/commands/economy/bakiye.js",
   },
   {
     name: "ban",
@@ -66,15 +56,6 @@ export const COMMANDS = [
     permission: { tr: "Herkes", en: "Everyone" },
     options: [{"name":"sarki","type":"metin","required":true,"description":"Şarkı adı, YouTube/Spotify/SoundCloud linki","choices":[],"options":[]}],
     source: "src/commands/music/cal.js",
-  },
-  {
-    name: "calis",
-    category: "ekonomi",
-    desc: { tr: "Bir işte çalışarak para kazanırsınız (1 saat bekleme süresi).", en: "Work for coins." },
-    usage: "/calis",
-    permission: { tr: "Herkes", en: "Everyone" },
-    options: [],
-    source: "src/commands/economy/calis.js",
   },
   {
     name: "cekilis",
@@ -122,15 +103,6 @@ export const COMMANDS = [
     source: "src/commands/music/gec.js",
   },
   {
-    name: "gunluk",
-    category: "ekonomi",
-    desc: { tr: "24 saatlik günlük coin ödülünüzü alırsınız.", en: "Daily coin reward." },
-    usage: "/gunluk",
-    permission: { tr: "Herkes", en: "Everyone" },
-    options: [],
-    source: "src/commands/economy/gunluk.js",
-  },
-  {
     name: "guvenlik",
     category: "guvenlik",
     desc: { tr: "Sunucu güvenlik ve koruma sistemlerini yönetin.", en: "Anti-nuke, link, swear and spam." },
@@ -147,15 +119,6 @@ export const COMMANDS = [
     permission: { tr: "Üyeleri At", en: "Kick Members" },
     options: [{"name":"kullanici","type":"üye","required":true,"description":"Atılacak üye","choices":[],"options":[]},{"name":"sebep","type":"metin","required":false,"description":"Atılma sebebi","choices":[],"options":[]}],
     source: "src/commands/moderation/kick.js",
-  },
-  {
-    name: "kumar",
-    category: "ekonomi",
-    desc: { tr: "Cüzdanındaki coinlerle şansını dene.", en: "Slots or coin flip." },
-    usage: "/kumar <slot|yazi-tura>",
-    permission: { tr: "Herkes", en: "Everyone" },
-    options: [{"name":"slot","type":"subcommand","required":false,"description":"Slot makinesinde şansını dene.","choices":[],"options":[{"name":"bahis","type":"sayı","required":true,"description":"Bahis miktarı"}]},{"name":"yazi-tura","type":"subcommand","required":false,"description":"Yazı tura atarak 2 katını kazan.","choices":[],"options":[{"name":"secim","type":"metin","required":true,"description":"Tahminin"},{"name":"bahis","type":"sayı","required":true,"description":"Bahis miktarı"}]}],
-    source: "src/commands/economy/kumar.js",
   },
   {
     name: "kuyruk",
@@ -214,7 +177,7 @@ export const COMMANDS = [
   {
     name: "profil",
     category: "arac",
-    desc: { tr: "Kullanıcının seviye, bakiye, sicil ve sunucu verilerini gösteren özel kartı oluşturur.", en: "Combined member profile." },
+    desc: { tr: "Kullanıcının seviye, sicil ve sunucu verilerini gösteren özel kartı oluşturur.", en: "Combined member profile." },
     usage: "/profil [kullanici]",
     permission: { tr: "Herkes", en: "Everyone" },
     options: [{"name":"kullanici","type":"üye","required":false,"description":"Profiline bakılacak kullanıcı","choices":[],"options":[]}],
@@ -347,15 +310,6 @@ export const COMMANDS = [
     source: "src/commands/moderation/yavaslat.js",
   },
   {
-    name: "yazi-tura",
-    category: "ekonomi",
-    desc: { tr: "Yazı-tura atarak şansınızı deneyin ve coin kazanın.", en: "Flip a coin to win coins." },
-    usage: "/yazi-tura <secim> <miktar>",
-    permission: { tr: "Herkes", en: "Everyone" },
-    options: [{"name":"secim","type":"metin","required":true,"description":"Tahmininiz: Yazı mı Tura mı?","choices":["Yazı","Tura"],"options":[]},{"name":"miktar","type":"sayı","required":true,"description":"Bahis miktarı (Minimum: 10 Coin)","choices":[],"options":[]}],
-    source: "src/commands/economy/yazi-tura.js",
-  },
-  {
     name: "yonetim",
     category: "arac",
     desc: { tr: "Sunucu genel bakışı ve GitHub Actions kontrol panelini açar.", en: "Server overview and management panel." },
@@ -363,15 +317,6 @@ export const COMMANDS = [
     permission: { tr: "Yönetici", en: "Administrator" },
     options: [],
     source: "src/commands/utility/yonetim.js",
-  },
-  {
-    name: "zenginler",
-    category: "ekonomi",
-    desc: { tr: "Sunucunun en zengin 10 kullanıcısını listeler.", en: "Economy leaderboard." },
-    usage: "/zenginler",
-    permission: { tr: "Herkes", en: "Everyone" },
-    options: [],
-    source: "src/commands/economy/zenginler.js",
   },
 ];
 

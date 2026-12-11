@@ -55,7 +55,7 @@
               </div>
               <div class="sim-rank-bar"><i></i></div>
               <div class="sim-fields" style="margin-top:2px">
-                <div><div class="sim-field-k">Cüzdan</div><div class="sim-field-v">12.480 Coin</div></div>
+                <div><div class="sim-field-k">Seviyeye Kalan</div><div class="sim-field-v">760 XP</div></div>
                 <div><div class="sim-field-k">Sonraki Ödül Rolü</div><div class="sim-field-v">@Elit Üye (Sv. 30)</div></div>
               </div>
             </div>
@@ -86,7 +86,7 @@
               </div>
               <div class="sim-rank-bar"><i></i></div>
               <div class="sim-fields" style="margin-top:2px">
-                <div><div class="sim-field-k">Wallet</div><div class="sim-field-v">12,480 Coins</div></div>
+                <div><div class="sim-field-k">To Next Level</div><div class="sim-field-v">760 XP</div></div>
                 <div><div class="sim-field-k">Next Reward Role</div><div class="sim-field-v">@Elite (Lv. 30)</div></div>
               </div>
             </div>

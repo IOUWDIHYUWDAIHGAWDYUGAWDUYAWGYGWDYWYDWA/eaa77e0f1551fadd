@@ -22,7 +22,7 @@
 
   const icons = {
     overview: '◉', analytics: '⌁', moderation: '◒', security: '◈',
-    leveling: '✦', economy: '◌', welcome: '⌂', music: '♫', giveaway: '✧',
+    leveling: '✦', welcome: '⌂', music: '♫', giveaway: '✧',
     roles: '◆', tickets: '□', tools: '≡', leaderboard: '☷', logs: '☷', settings: '⚙',
   };
 
@@ -333,7 +333,7 @@
   function nav() {
     const items = [
       ['overview', 'Overview'], ['analytics', 'Analytics'], ['moderation', 'Moderation'],
-      ['security', 'Security'], ['leveling', 'Leveling'], ['economy', 'Economy'],
+      ['security', 'Security'], ['leveling', 'Leveling'], 
       ['welcome', 'Welcome'], ['music', 'Music'], ['giveaway', 'Giveaway'],
       ['roles', 'Role panels'], ['tickets', 'Tickets'], ['tools', 'Tools'],
       ['leaderboard', 'Leaderboard'], ['logs', 'Logs'], ['settings', 'Settings'],
@@ -469,7 +469,7 @@ function welcomeView() {
       : 'Değişiklikler bu tarayıcıda saklanır. Sunucuya kalıcı uygulamak için Discord’da /panel-bagla komutunu kullanın.';
 
     return `
-      <div class="pro-view-heading"><div><span class="pro-eyebrow">Settings</span><h1>Configure ${guildLabel}</h1><p>Toggle VYBot modules, security guards, leveling, economy and more.</p></div>
+      <div class="pro-view-heading"><div><span class="pro-eyebrow">Settings</span><h1>Configure ${guildLabel}</h1><p>Toggle VYBot modules, .</p></div>
         <div class="pro-heading-actions">
           <button class="pro-button ghost" type="button" data-toggle-all="1">Enable all</button>
           <button class="pro-button ghost" type="button" data-toggle-all="0">Disable all</button>
@@ -489,7 +489,6 @@ function welcomeView() {
         <div class="pro-card-head"><h2>✨ Modules</h2><small>Which VYBot systems are active</small></div>
         ${sw('leveling_enabled', 'Leveling & XP', 'Grant XP per message, ranks and level roles')}
         ${sw('leaderboard_enabled', 'Community leaderboard', 'Publish XP rankings in the dashboard and bot commands')}
-        ${sw('economy_enabled', 'Economy', 'Balances, daily and daily rewards')}
         ${sw('welcome_enabled', 'Welcome', 'Welcome messages for new members')}
         ${sw('activity_tracking_enabled', 'Activity telemetry', 'Record message and member history for analytics')}
         ${sw('log_enabled', 'Moderation logging', 'Record moderation events (/modlog)')}
@@ -533,11 +532,6 @@ function welcomeView() {
       title: 'Leveling workspace', eyebrow: 'Engagement', description: 'Turn conversations into XP, ranks and rewards.',
       toggles: [['leveling_enabled', 'XP engine', 'Grant XP when members participate'], ['leaderboard_enabled', 'Community leaderboard', 'Publish rankings and member progress']],
       actions: [['Open leaderboard', 'See members with the most XP'], ['Configure rewards', 'Set role rewards for level milestones']],
-    },
-    economy: {
-      title: 'Economy workspace', eyebrow: 'Engagement', description: 'Make balances, rewards and daily activity meaningful.',
-      toggles: [['economy_enabled', 'Economy module', 'Enable balances, daily and rewards']],
-      actions: [['Open balances', 'Review economy activity from the bot'], ['Configure rewards', 'Tune daily rewards and currency']],
     },
     music: {
       title: 'Music workspace', eyebrow: 'Voice', description: 'Control the voice player and make queue behavior predictable.',
@@ -613,10 +607,6 @@ const MODULE_VIEWS = {
       [['✦', 'XP engine', 'Messages converted to XP', 'Available'],
        ['♙', 'Leaderboard', 'Top member ranking (/liderlik)', 'Real data → overview'],
        ['◆', 'Role rewards', 'Automatic level roles (/seviye-odul)', 'Available']]],
-    economy: ['Economy', 'Engagement', 'Manage currency, balances, transactions and rewards.',
-      [['◌', 'Currency', 'Server economy (/bakiye)', 'Available'],
-       ['▣', 'Balances', 'Member balances and daily rewards', 'Available'],
-       ['↗', 'Transactions', 'Recent economy activity', '—']]],
     welcome: ['Welcome', 'Onboarding', 'Make every new member feel at home.',
       [['✦', 'Welcome message', 'First impression content', 'Not configured'],
        ['⌂', 'Auto role', 'New member role (/otorol)', 'Available'],

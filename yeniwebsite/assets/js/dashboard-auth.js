@@ -375,7 +375,6 @@ function selectCategory(category) {
     security: ['Security', 'Protect your community with clear, focused controls.'],
     moderation: ['Moderation', 'Moderation controls will be available in the next panel release.'],
     leveling: ['Leveling', 'Configure XP, ranks and reward roles from this workspace.'],
-    economy: ['Economy', 'Manage member rewards and the server economy here.'],
     welcome: ['Welcome', 'Design your welcome flow and automatic roles here.'],
     music: ['Music', 'Configure voice playback defaults and player behavior.'],
     giveaway: ['Giveaway', 'Configure winner count, duration and giveaway channels.'],
